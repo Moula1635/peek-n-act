@@ -1,0 +1,1992 @@
+<title>Peek n Act</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block">
+<style>
+/* Layout: presenter rail | phone (the product) | "why it's new" rail. Phone tokens mirror the Android theme. */
+:root {
+  --page: #E7E9F2; --page-fg: #141826; --page-muted: #5C6274; --page-line: #D3D7E3; --page-card: #F6F7FB;
+  --bg: #F4F5FA; --surface: #FFFFFF; --sv: #EEF0F6; --sch: #E9ECF3;
+  --on: #111827; --onv: #5B6170;
+  --primary: #4F46E5; --on-primary: #FFFFFF; --pc: #E0E7FF; --on-pc: #1E1B4B; --tile: #E8E7FC;
+  --sec: #0E7490; --sc: #CFFAFE; --on-sc: #083344;
+  --outline: #C9CDD8; --outline-v: #E3E6EE;
+  --danger: #DC2626; --ec: #FEE2E2; --positive: #16A34A; --on-positive: #FFFFFF;
+  --scrim: rgba(17, 24, 39, .55); --snack: #2A2E3A; --on-snack: #F3F4F6; --snack-accent: #A5B4FC;
+  --ai: #7C3AED; --ai-bg: #F3EEFF; --ai-line: #DDD0FB; --warn-bg: #FEF3C7; --warn-fg: #92400E;
+  --bezel: #0C0D11; --shadow: 0 30px 80px rgba(20, 24, 40, .28), 0 4px 14px rgba(20, 24, 40, .12);
+  --f-ui: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display: "Manrope", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #090A0E; --page-fg: #E7E9F0; --page-muted: #9AA1B2; --page-line: #252935; --page-card: #12141B;
+  --bg: #0E1015; --surface: #181B22; --sv: #232733; --sch: #252A35;
+  --on: #E5E7EB; --onv: #9CA3AF;
+  --primary: #A5B4FC; --on-primary: #1E1B4B; --pc: #312E81; --on-pc: #E0E7FF; --tile: #2A2B4A;
+  --sec: #67E8F9; --sc: #164E63; --on-sc: #CFFAFE;
+  --outline: #3B4252; --outline-v: #2A2F3B;
+  --danger: #F87171; --ec: #4A1D1D; --positive: #22C55E; --on-positive: #052E14;
+  --scrim: rgba(0, 0, 0, .62); --snack: #E5E7EB; --on-snack: #111827; --snack-accent: #4F46E5;
+  --ai: #C4B5FD; --ai-bg: #241B3A; --ai-line: #3D2F63; --warn-bg: #3F2E0A; --warn-fg: #FCD34D;
+  --bezel: #1B1D24; --shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px #2A2E38;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --page: #090A0E; --page-fg: #E7E9F0; --page-muted: #9AA1B2; --page-line: #252935; --page-card: #12141B;
+  --bg: #0E1015; --surface: #181B22; --sv: #232733; --sch: #252A35;
+  --on: #E5E7EB; --onv: #9CA3AF;
+  --primary: #A5B4FC; --on-primary: #1E1B4B; --pc: #312E81; --on-pc: #E0E7FF; --tile: #2A2B4A;
+  --sec: #67E8F9; --sc: #164E63; --on-sc: #CFFAFE;
+  --outline: #3B4252; --outline-v: #2A2F3B;
+  --danger: #F87171; --ec: #4A1D1D; --positive: #22C55E; --on-positive: #052E14;
+  --scrim: rgba(0, 0, 0, .62); --snack: #E5E7EB; --on-snack: #111827; --snack-accent: #4F46E5;
+  --ai: #C4B5FD; --ai-bg: #241B3A; --ai-line: #3D2F63; --warn-bg: #3F2E0A; --warn-fg: #FCD34D;
+  --bezel: #1B1D24; --shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px #2A2E38;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--page); color: var(--page-fg); font-family: var(--f-text); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ms { font-family: "Material Symbols Rounded"; font-weight: 400; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: "liga"; font-feature-settings: "liga"; font-variation-settings: "FILL" 1, "wght" 400, "opsz" 24; user-select: none; overflow: hidden; width: 1em; }
+.ms.o { font-variation-settings: "FILL" 0, "wght" 400, "opsz" 24; }
+
+/* ---------- Page layout ---------- */
+.page { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 40px; align-items: start; padding-block: 24px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); max-width: 1440px; margin: 0 auto; }
+.rail { display: flex; flex-direction: column; gap: 20px; padding-top: 12px; min-width: 0; max-width: 360px; }
+.rail.left { justify-self: end; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 44px; height: 44px; border-radius: 13px; background: #4F46E5; color: #fff; display: grid; place-items: center; }
+.brand-mark .ms { font-size: 26px; }
+.brand h1 { font-family: var(--f-display); font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
+.brand p { margin: 2px 0 0; color: var(--page-muted); font-size: 13px; }
+.lede { font-size: 15px; line-height: 1.55; margin: 0; color: var(--page-fg); text-wrap: pretty; }
+.rail h2 { font-family: var(--f-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--page-muted); margin: 8px 0 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.step { width: 100%; text-align: left; display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--page-line); background: var(--page-card); transition: border-color .15s, transform .15s; }
+.step:hover { border-color: #4F46E5; transform: translateX(2px); }
+.step .n { width: 26px; height: 26px; border-radius: 50%; background: var(--page-line); display: grid; place-items: center; font-weight: 600; font-size: 12px; font-variant-numeric: tabular-nums; }
+.step b { display: block; font-weight: 600; font-size: 14px; }
+.step span.d { display: block; font-size: 12.5px; color: var(--page-muted); margin-top: 2px; line-height: 1.4; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--page-line); background: var(--page-card); font-size: 13px; font-weight: 500; }
+.pill-btn:hover { border-color: #4F46E5; }
+.pill-btn .ms { font-size: 18px; }
+.diff { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--page-line); border-radius: 14px; background: var(--page-card); overflow: hidden; }
+.diff > div { padding: 12px 14px; border-top: 1px solid var(--page-line); display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+.diff > div:first-child { border-top: 0; }
+.diff .ms { font-size: 20px; color: #6366F1; }
+.diff b { font-size: 14px; font-weight: 600; display: block; }
+.diff p { margin: 3px 0 0; font-size: 12.5px; color: var(--page-muted); line-height: 1.45; }
+.vs { font-size: 12.5px; color: var(--page-muted); line-height: 1.5; margin: 0; }
+.kbd { font-size: 12.5px; color: var(--page-muted); line-height: 1.7; }
+.kbd kbd { font-family: var(--f-text); font-size: 11px; border: 1px solid var(--page-line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; background: var(--page-card); color: var(--page-fg); }
+
+/* ---------- Device ---------- */
+.stage { position: relative; }
+.device { width: 414px; height: 868px; border-radius: 56px; background: var(--bezel); padding: 12px; box-shadow: var(--shadow); transform-origin: top left; position: relative; }
+.device::after { content: ""; position: absolute; right: -3px; top: 190px; width: 3px; height: 70px; border-radius: 0 3px 3px 0; background: var(--bezel); }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 44px; overflow: hidden; background: var(--bg); color: var(--on); font-family: var(--f-ui); font-size: 14px; display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; isolation: isolate; }
+.camera { position: absolute; top: 12px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #05060A; z-index: 50; box-shadow: inset 0 0 0 2px #1a1c24; }
+.statusbar { height: 38px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 28px 0; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; position: relative; z-index: 40; }
+.statusbar .ms { font-size: 17px; }
+.statusbar .sys { display: flex; gap: 4px; align-items: center; }
+.navbar { height: 22px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; z-index: 40; }
+.navbar i { width: 110px; height: 4px; border-radius: 3px; background: var(--on); opacity: .55; }
+.view { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+.layer { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+.layer > * { pointer-events: auto; }
+
+/* ---------- Shade ---------- */
+.apphead { display: flex; align-items: center; padding: 6px 10px 10px 20px; gap: 4px; }
+.apphead .t { flex: 1; min-width: 0; }
+.apphead h3 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+.apphead p { margin: 2px 0 0; font-size: 12.5px; color: var(--onv); }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--on); position: relative; }
+.icon-btn:hover { background: var(--sv); }
+.icon-btn:disabled { opacity: .35; cursor: default; background: none; }
+.hint { margin: 2px 16px 14px; padding: 14px 12px 14px 16px; background: var(--pc); color: var(--on-pc); border-radius: 22px; display: grid; grid-template-columns: 28px 1fr 36px; gap: 10px; align-items: start; }
+.hint b { display: block; font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+.hint p { margin: 0; font-size: 13.5px; line-height: 1.45; }
+.hint .icon-btn { width: 36px; height: 36px; color: var(--on-pc); }
+.listhead { display: flex; align-items: center; gap: 12px; padding: 0 16px 10px; }
+.listhead .t { flex: 1; min-width: 0; }
+.listhead b { font-size: 16px; font-weight: 500; display: block; }
+.listhead small { font-size: 11.5px; color: var(--onv); line-height: 1.35; display: block; margin-top: 2px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 500; font-size: 14px; white-space: nowrap; }
+.btn .ms { font-size: 20px; }
+.btn.filled { background: var(--primary); color: var(--on-primary); }
+.btn.tonal { background: var(--pc); color: var(--on-pc); }
+.btn.outline { border: 1px solid var(--outline); color: var(--primary); }
+.btn.green { background: var(--positive); color: var(--on-positive); }
+.btn.text { color: var(--primary); padding: 0 12px; }
+.btn.danger-text { color: var(--danger); padding: 0 12px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 20px; }
+.notif { position: relative; display: grid; grid-template-columns: 36px 1fr 40px; gap: 12px; align-items: start; padding: 14px 8px 14px 14px; background: var(--surface); border-radius: 22px; box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .06); cursor: pointer; touch-action: pan-y; transition: transform .18s ease, box-shadow .18s ease, background .18s; }
+.notif.pressing { transform: scale(.975); background: var(--sch); }
+.notif:hover { box-shadow: 0 2px 8px rgba(16, 24, 40, .12); }
+.nicon { width: 36px; height: 36px; border-radius: 10px; background: var(--c); color: #fff; display: grid; place-items: center; margin-top: 2px; }
+.nicon .ms { font-size: 21px; }
+.nicon.lg { width: 48px; height: 48px; border-radius: 14px; }
+.nicon.lg .ms { font-size: 26px; }
+.nmeta { font-size: 12px; color: var(--onv); display: flex; align-items: center; gap: 6px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); display: inline-block; }
+.nmeta .ms { font-size: 14px; color: #F59E0B; }
+.ntitle { font-size: 15px; font-weight: 500; margin-top: 3px; line-height: 1.3; }
+.ntext { font-size: 13.5px; color: var(--onv); line-height: 1.4; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.more { width: 40px; height: 40px; border-radius: 50%; background: var(--sv); display: grid; place-items: center; color: var(--on); }
+.more:hover { background: var(--sch); }
+.done-head { display: flex; align-items: center; gap: 6px; padding: 8px 20px 8px; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--onv); }
+.handled { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 10px 14px; margin: 0 16px 6px; border-radius: 16px; background: var(--sv); font-size: 13px; color: var(--onv); }
+.handled .ms { font-size: 18px; color: var(--positive); }
+.handled b { color: var(--on); font-weight: 500; }
+.empty { text-align: center; padding: 48px 24px 32px; color: var(--onv); }
+.empty .ms { font-size: 52px; color: var(--positive); }
+.empty b { display: block; font-size: 18px; color: var(--on); font-weight: 500; margin: 10px 0 4px; }
+
+/* ---------- Peek panel (sheet + deck) ---------- */
+.scrim { position: absolute; inset: 0; background: var(--scrim); animation: fade .2s ease; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; background: var(--surface); border-radius: 30px 30px 0 0; display: flex; flex-direction: column; animation: up .28s cubic-bezier(.2, .8, .2, 1); box-shadow: 0 -6px 30px rgba(0, 0, 0, .18); }
+.sheet.closing { animation: down .2s ease forwards; }
+.scrim.closing { animation: fade .2s ease reverse forwards; }
+.grab { width: 36px; height: 4px; border-radius: 2px; background: var(--outline); margin: 10px auto 0; flex: none; }
+.sheet .scroll { padding: 12px 20px 26px; }
+@keyframes up { from { transform: translateY(100%); } }
+@keyframes down { to { transform: translateY(100%); } }
+@keyframes fade { from { opacity: 0; } }
+.phead { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; margin-bottom: 14px; }
+.phead .meta { font-size: 12.5px; color: var(--onv); }
+.phead .who { font-size: 18px; font-weight: 500; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.openapp { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 500; font-size: 14px; padding: 8px 6px 8px 10px; border-radius: 999px; }
+.openapp:hover { background: var(--pc); }
+.openapp .ms { font-size: 18px; }
+.content { background: var(--sv); border-radius: 20px; padding: 16px 18px; user-select: text; -webkit-user-select: text; }
+.content h4 { margin: 0 0 6px; font-size: 16px; font-weight: 500; }
+.content .body { font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; }
+.attach { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 7px 14px 7px 10px; border: 1px solid var(--outline); border-radius: 10px; font-size: 13.5px; font-weight: 500; background: var(--surface); }
+.attach .ms { font-size: 17px; color: var(--primary); }
+.bubbles { display: flex; flex-direction: column; gap: 8px; }
+.bubble { max-width: 82%; padding: 9px 13px; border-radius: 18px; background: var(--surface); font-size: 14.5px; line-height: 1.4; align-self: flex-start; }
+.bubble.mine { align-self: flex-end; background: var(--primary); color: var(--on-primary); }
+.bubble.last { box-shadow: inset 0 0 0 1.5px var(--outline); }
+.clock-face { text-align: center; padding: 6px 0 4px; }
+.clock-face .lbl { font-size: 14px; color: var(--onv); }
+.clock-face .big { font-size: 52px; font-weight: 300; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin-top: 12px; font-size: 13.5px; }
+.facts dt { color: var(--onv); }
+.facts dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 14px; }
+.track span { height: 5px; border-radius: 3px; background: var(--outline); }
+.track span.on { background: var(--positive); }
+.track-l { display: flex; justify-content: space-between; font-size: 11px; color: var(--onv); margin-top: 5px; }
+.statechips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.statechip { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--surface); }
+.statechip .ms { font-size: 15px; color: #F59E0B; }
+.found { margin-top: 14px; font-size: 12.5px; color: var(--sec); font-weight: 500; display: flex; align-items: center; gap: 5px; }
+.found .ms { font-size: 16px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px 0 10px; border: 1px solid var(--outline); border-radius: 10px; font-size: 14px; font-weight: 500; max-width: 100%; }
+.chip span.tx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip .ms { font-size: 18px; color: var(--primary); flex: none; }
+.chip.on { background: var(--sc); border-color: transparent; color: var(--on-sc); }
+.chip.plain { padding: 0 14px; }
+.chipopts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding: 10px; border-radius: 14px; background: var(--sc); }
+.chipopts .btn { height: 36px; padding: 0 14px; font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; margin-top: 20px; }
+.grid.n2, .grid.n4 { grid-template-columns: repeat(4, 1fr); }
+.grid.n2 .tile:nth-child(1) { grid-column: 2; }
+.grid.n5 .tile:nth-child(4) { grid-column: 1 / span 1; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 2px 0; border-radius: 16px; min-width: 0; }
+.tile .ico { width: 58px; height: 58px; border-radius: 18px; background: var(--tile); color: var(--primary); display: grid; place-items: center; transition: transform .12s, background .15s; }
+.tile:hover .ico { transform: translateY(-1px); }
+.tile:active .ico { transform: scale(.94); }
+.tile .lb { font-size: 13px; font-weight: 500; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile.danger .ico { background: var(--ec); color: var(--danger); }
+.tile.danger .lb { color: var(--danger); }
+.tile.sel .ico { background: var(--primary); color: var(--on-primary); }
+.tile.danger.sel .ico { background: var(--danger); color: #fff; }
+.pending { margin-top: 16px; padding: 12px; border-radius: 18px; background: var(--sv); }
+.pending .ptitle { font-size: 12.5px; font-weight: 500; color: var(--onv); margin-bottom: 8px; }
+.sugs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.sug { height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--outline); background: var(--surface); font-size: 13px; }
+.sug:hover { border-color: var(--primary); }
+.reply { display: flex; gap: 8px; align-items: center; }
+.reply input { flex: 1; min-width: 0; height: 48px; padding: 0 18px; border-radius: 24px; border: 1px solid var(--outline); background: var(--surface); outline: none; font-size: 14.5px; }
+.reply input:focus { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.send { width: 46px; height: 46px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; flex: none; }
+.send:disabled { background: var(--sch); color: var(--onv); }
+.emojis { display: flex; justify-content: space-between; }
+.emojis button { font-size: 28px; width: 48px; height: 48px; border-radius: 50%; }
+.emojis button:hover { background: var(--surface); transform: scale(1.12); }
+.note { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--onv); margin-top: 18px; line-height: 1.4; }
+.note .ms { font-size: 16px; margin-top: 1px; }
+.preview-only { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- Snackbar ---------- */
+.snack { position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--snack); color: var(--on-snack); border-radius: 12px; padding: 12px 8px 12px 16px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); animation: snackin .22s cubic-bezier(.2, .8, .2, 1); overflow: hidden; z-index: 80; }
+.snack .tx { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
+.snack .tx small { display: block; opacity: .7; font-size: 12px; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.snack .ok { color: var(--positive); font-size: 20px; }
+.snack button.u { color: var(--snack-accent); font-weight: 600; padding: 8px 12px; border-radius: 8px; letter-spacing: .02em; }
+.snack .bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--snack-accent); animation: shrink linear forwards; }
+@keyframes shrink { from { width: 100%; } to { width: 0; } }
+@keyframes snackin { from { transform: translateY(20px); opacity: 0; } }
+
+/* ---------- Radial ---------- */
+.radial { position: absolute; inset: 0; background: rgba(60, 64, 76, .62); backdrop-filter: blur(2px); animation: fade .15s ease; touch-action: none; }
+.rcenter, .ritem { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: grid; place-items: center; }
+.rcenter { background: var(--surface); box-shadow: 0 0 0 3px #A5B4FC; animation: pop .18s ease; }
+.ritem { background: var(--surface); color: var(--on); box-shadow: 0 4px 14px rgba(0, 0, 0, .2); transition: transform .12s, background .12s; animation: pop .22s cubic-bezier(.2, .9, .3, 1.3) backwards; }
+.ritem.danger { color: var(--danger); }
+.ritem.hot, .ritem:hover { background: #4F46E5; color: #fff; transform: scale(1.18); }
+.ritem .rl { position: absolute; top: 60px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 500; color: #fff; background: rgba(30, 32, 40, .78); padding: 1px 7px; border-radius: 6px; }
+.rhint { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; color: #fff; font-size: 15px; font-weight: 500; text-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+
+/* ---------- App screens ---------- */
+.abar { display: flex; align-items: center; gap: 4px; padding: 6px 8px; min-height: 60px; background: var(--c); color: #fff; }
+.abar .icon-btn { color: #fff; }
+.abar .icon-btn:hover { background: rgba(255, 255, 255, .15); }
+.abar .t { flex: 1; font-size: 20px; font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 4px; }
+.abody { padding: 18px 20px 24px; user-select: text; -webkit-user-select: text; }
+.abody h2 { font-size: 23px; font-weight: 500; margin: 0 0 16px; line-height: 1.25; }
+.from { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; margin-bottom: 16px; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 500; background: color-mix(in srgb, var(--c) 18%, var(--surface)); color: var(--c); }
+.from b { font-weight: 500; display: block; }
+.from small { color: var(--onv); font-size: 12px; }
+.sect { font-size: 12.5px; color: var(--onv); margin: 20px 0 10px; padding-top: 16px; border-top: 1px solid var(--outline-v); }
+.abtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.abtns .btn { height: 42px; padding: 0 10px; border: 1px solid var(--outline); color: var(--primary); }
+.abtns .btn.danger { color: var(--danger); }
+.abottom { flex: none; padding: 10px 12px; border-top: 1px solid var(--outline-v); background: var(--surface); }
+.chatlog { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.chatlog .bubble { background: var(--surface); }
+.chatlog .bubble.mine { background: var(--primary); }
+.bigtime { text-align: center; padding: 40px 0 26px; }
+.bigtime .big { font-size: 72px; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.bigtime .lbl { font-size: 18px; color: var(--onv); }
+.roundrow { display: flex; justify-content: center; gap: 28px; margin: 10px 0 24px; }
+.roundrow button { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; align-content: center; gap: 4px; font-weight: 500; font-size: 14px; }
+.roundrow .snz { background: var(--pc); color: var(--on-pc); }
+.roundrow .dis { background: var(--ec); color: var(--danger); }
+.inline-opts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+/* ---------- Triage deck ---------- */
+.dtop { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 6px; padding: 4px 10px 6px; }
+.dtop b { font-size: 18px; font-weight: 500; display: block; }
+.dtop small { font-size: 12.5px; color: var(--onv); font-variant-numeric: tabular-nums; }
+.prog { height: 4px; margin: 0 22px 12px; border-radius: 2px; background: var(--sc); overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--primary); transition: width .3s ease; border-radius: 2px; }
+.deck { flex: 1; min-height: 0; position: relative; margin: 0 16px; }
+.dcard { position: absolute; inset: 0 0 10px; background: var(--surface); border-radius: 30px; box-shadow: 0 6px 22px rgba(16, 24, 40, .14); display: flex; flex-direction: column; overflow: hidden; touch-action: pan-y; will-change: transform; }
+.dcard.behind { transform: translateY(12px) scale(.95); opacity: .85; box-shadow: 0 2px 8px rgba(16, 24, 40, .08); }
+.dcard.enter { animation: dealin .26s cubic-bezier(.2, .8, .2, 1); }
+.dcard .scroll { padding: 18px 18px 18px; }
+.dcard .stamp { position: absolute; top: 26px; padding: 6px 14px; border-radius: 10px; font-weight: 700; font-size: 18px; letter-spacing: .06em; border: 3px solid; opacity: 0; z-index: 3; pointer-events: none; text-transform: uppercase; background: var(--surface); }
+.stamp.r { left: 22px; color: var(--positive); transform: rotate(-12deg); }
+.stamp.l { right: 22px; color: var(--onv); transform: rotate(12deg); }
+@keyframes dealin { from { transform: translateY(14px) scale(.96); opacity: .6; } }
+.dbottom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 8px 16px 4px; }
+.dbottom .btn { height: 54px; font-size: 15px; }
+.dhint { text-align: center; font-size: 12px; color: var(--onv); padding: 4px 0 6px; display: flex; gap: 6px; justify-content: center; align-items: center; }
+.dhint .ms { font-size: 16px; }
+.summary { padding: 30px 22px; text-align: center; }
+.summary .ms.big { font-size: 64px; color: var(--positive); }
+.summary h3 { font-size: 24px; font-weight: 500; margin: 10px 0 6px; }
+.summary p { color: var(--onv); margin: 0 0 22px; line-height: 1.45; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+.stats div { background: var(--surface); border-radius: 18px; padding: 14px 6px; }
+.stats b { display: block; font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stats small { color: var(--onv); font-size: 12px; }
+
+/* ---------- Settings, about, study ---------- */
+.tbar { display: flex; align-items: center; gap: 6px; padding: 4px 8px 8px; }
+.tbar h3 { margin: 0; font-size: 22px; font-weight: 500; flex: 1; }
+.pad { padding: 0 16px 28px; display: flex; flex-direction: column; gap: 12px; }
+.lbl-sec { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--onv); margin: 10px 6px 0; display: flex; justify-content: space-between; align-items: center; }
+.panel { background: var(--surface); border-radius: 22px; padding: 16px 18px; }
+.panel h5 { margin: 0; font-size: 15px; font-weight: 500; }
+.panel .sub { margin: 2px 0 10px; font-size: 12.5px; color: var(--onv); line-height: 1.4; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--outline); border-radius: 999px; overflow: hidden; }
+.seg button { height: 42px; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.seg button + button { border-left: 1px solid var(--outline); }
+.seg button.on { background: var(--sc); color: var(--on-sc); }
+.seg .ms { font-size: 18px; }
+.radio { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 8px 0; width: 100%; text-align: left; }
+.radio .rb { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--onv); margin-top: 1px; display: grid; place-items: center; }
+.radio.on .rb { border-color: var(--primary); }
+.radio.on .rb::after { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--primary); }
+.radio b { font-weight: 400; font-size: 15px; display: block; }
+.radio small { color: var(--onv); font-size: 12.5px; }
+.tiny { font-size: 12px; color: var(--onv); line-height: 1.45; margin: 6px 0 0; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 10px 0; }
+.row + .row { border-top: 1px solid var(--outline-v); }
+.row b { font-weight: 400; font-size: 15px; display: block; }
+.row small { color: var(--onv); font-size: 12.5px; line-height: 1.35; display: block; }
+.switch { width: 52px; height: 32px; border-radius: 16px; background: var(--sch); border: 2px solid var(--outline); position: relative; transition: background .15s; flex: none; }
+.switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--onv); transition: all .18s; }
+.switch.on { background: var(--primary); border-color: var(--primary); }
+.switch.on::after { left: 23px; top: 2px; width: 24px; height: 24px; background: var(--on-primary); }
+.slider { width: 100%; accent-color: var(--primary); height: 28px; }
+.appgrp { background: var(--surface); border-radius: 22px; overflow: hidden; }
+.appgrp > button { width: 100%; display: grid; grid-template-columns: 36px 1fr 24px; gap: 12px; align-items: center; padding: 14px 16px; text-align: left; }
+.appgrp > button b { font-weight: 500; font-size: 15px; display: block; }
+.appgrp > button small { color: var(--onv); font-size: 12px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arow { display: grid; grid-template-columns: 18px 26px 1fr 34px 34px 56px; gap: 6px; align-items: center; padding: 6px 12px 6px 16px; border-top: 1px solid var(--outline-v); }
+.arow .num { font-size: 12px; color: var(--onv); font-variant-numeric: tabular-nums; }
+.arow .ms.a { font-size: 20px; color: var(--primary); }
+.arow.off .ms.a, .arow.off .nm { opacity: .45; }
+.arow .nm { font-size: 14.5px; min-width: 0; }
+.arow .nm small { display: block; font-size: 11px; color: var(--primary); }
+.arow .icon-btn { width: 34px; height: 34px; }
+.arow .icon-btn .ms { font-size: 20px; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.cmp th, .cmp td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--outline-v); vertical-align: top; line-height: 1.35; }
+.cmp th { font-weight: 500; color: var(--onv); border-top: 0; font-size: 11.5px; }
+.cmp td .ms { font-size: 17px; vertical-align: -3px; }
+.yes { color: var(--positive); }
+.no { color: var(--onv); }
+.gest { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 8px 0; align-items: start; }
+.gest .ms { color: var(--primary); }
+.gest b { font-weight: 500; display: block; font-size: 14.5px; }
+.gest small { color: var(--onv); font-size: 12.5px; line-height: 1.4; }
+.studybar { display: flex; align-items: center; gap: 10px; margin: 0 12px 10px; padding: 8px 8px 8px 14px; border-radius: 16px; background: var(--sc); color: var(--on-sc); }
+.studybar .t { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.3; }
+.studybar b { font-size: 14px; display: block; font-weight: 500; }
+.studybar .clock { font-variant-numeric: tabular-nums; font-weight: 500; font-size: 15px; }
+.studybar .btn { height: 38px; padding: 0 14px; }
+.stepper { display: flex; align-items: center; gap: 4px; }
+.stepper .icon-btn { background: var(--pc); color: var(--on-pc); width: 40px; height: 40px; }
+.stepper b { width: 48px; text-align: center; font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cond { display: grid; grid-template-columns: 32px 1fr 24px; gap: 12px; align-items: center; padding: 12px; border-radius: 16px; text-align: left; width: 100%; }
+.cond.next { background: var(--pc); }
+.cond .c { width: 32px; height: 32px; border-radius: 50%; background: var(--sv); display: grid; place-items: center; font-weight: 700; }
+.cond b { display: block; font-weight: 500; font-size: 14px; }
+.cond small { display: block; color: var(--onv); font-size: 12px; line-height: 1.35; }
+.cond .ms.ok { color: var(--positive); }
+.rate { display: flex; justify-content: space-between; gap: 6px; margin: 12px 0 6px; }
+.rate button { width: 54px; height: 54px; border-radius: 50%; background: var(--sc); color: var(--on-sc); font-size: 17px; font-weight: 500; }
+.rate button:hover { background: var(--primary); color: var(--on-primary); }
+.tablewrap { overflow-x: auto; }
+.rtable { border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; width: 100%; }
+.rtable th, .rtable td { padding: 7px 6px; text-align: right; border-top: 1px solid var(--outline-v); white-space: nowrap; }
+.rtable th:first-child, .rtable td:first-child { text-align: left; }
+.rtable th { font-weight: 500; color: var(--onv); border-top: 0; }
+.dialog-wrap { position: absolute; inset: 0; background: var(--scrim); display: grid; place-items: center; padding: 22px; animation: fade .15s; }
+.dialog { background: var(--surface); border-radius: 28px; padding: 22px 22px 12px; max-height: 100%; overflow-y: auto; animation: pop .2s ease; }
+.dialog h4 { margin: 0 0 6px; font-size: 21px; font-weight: 400; }
+.dialog ol { padding-left: 20px; margin: 8px 0; font-size: 13.5px; line-height: 1.5; color: var(--onv); }
+.dialog .acts { display: flex; justify-content: flex-end; gap: 4px; margin-top: 12px; }
+
+/* ---------- AI ---------- */
+.brief { margin: 0 16px 14px; padding: 14px 12px 14px 16px; border-radius: 22px; background: var(--surface); border: 1px solid var(--ai-line); }
+.bhead { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.bhead > .ms { color: var(--ai); font-size: 20px; }
+.bhead b { font-size: 15px; font-weight: 500; }
+.eng { font-size: 11px; color: var(--onv); margin-left: auto; text-align: right; }
+.bsub { font-size: 13px; color: var(--onv); margin: 6px 0 12px; line-height: 1.45; }
+.bsum { font-size: 14px; line-height: 1.5; margin: 8px 0 10px; user-select: text; -webkit-user-select: text; }
+.buckets { display: flex; gap: 6px; flex-wrap: wrap; }
+.bacts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.ask { display: flex; gap: 8px; margin-top: 12px; }
+.ask input { flex: 1; min-width: 0; height: 40px; border-radius: 20px; border: 1px solid var(--outline); background: var(--sv); padding: 0 14px; outline: none; font-size: 13.5px; }
+.ask input:focus { border-color: var(--ai); }
+.ask .send { width: 40px; height: 40px; background: var(--ai); color: var(--surface); }
+.answer { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: var(--ai-bg); font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
+.shimmer i { display: block; height: 10px; border-radius: 5px; background: var(--sv); margin: 12px 0; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .4; } }
+.warn { color: var(--danger); }
+.pri { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; line-height: 1.3; }
+.pri-now { background: var(--ec); color: var(--danger); }
+.pri-today { background: var(--warn-bg); color: var(--warn-fg); }
+.pri-later { background: var(--sv); color: var(--onv); }
+.pri-noise { background: transparent; color: var(--onv); box-shadow: inset 0 0 0 1px var(--outline); }
+.aistrip { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 2px 6px 0 0; padding: 7px 7px 7px 10px; border-radius: 14px; background: var(--ai-bg); font-size: 12.5px; color: var(--on); line-height: 1.35; }
+.aistrip > .ms { font-size: 17px; color: var(--ai); flex: none; }
+.aistrip > span { flex: 1; min-width: 0; }
+.aistrip small { display: block; color: var(--onv); }
+.btn.sm { height: 32px; padding: 0 12px; font-size: 12.5px; gap: 5px; }
+.btn.sm .ms { font-size: 16px; }
+.btn.aib { background: var(--surface); color: var(--ai); box-shadow: inset 0 0 0 1px var(--ai-line); }
+.icon-btn.sm { width: 32px; height: 32px; }
+.icon-btn.sm .ms { font-size: 18px; }
+.icon-btn.tonal { background: var(--pc); color: var(--on-pc); }
+.badge { position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--positive); box-shadow: 0 0 0 2px var(--bg); }
+.aibox { display: grid; grid-template-columns: 22px 1fr; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--ai-bg); font-size: 13.5px; line-height: 1.45; }
+.aibox > .ms { color: var(--ai); font-size: 20px; }
+.aibox small { display: block; color: var(--onv); font-size: 12px; margin-top: 2px; }
+.aiacts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.aiacts .btn { white-space: normal; height: auto; min-height: 32px; padding: 6px 12px; text-align: left; }
+.sug.ai { display: inline-flex; align-items: center; gap: 4px; color: var(--ai); border-color: var(--ai-line); }
+.sug.ai .ms { font-size: 15px; }
+.heads { position: absolute; top: 44px; left: 10px; right: 10px; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 12px 14px; background: var(--surface); border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); animation: drop .32s cubic-bezier(.2, .8, .2, 1); cursor: pointer; z-index: 90; }
+@keyframes drop { from { transform: translateY(-130%); } }
+.field { width: 100%; border: 1px solid var(--outline); background: var(--surface); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 14.5px; outline: none; resize: vertical; user-select: text; -webkit-user-select: text; color: var(--on); }
+.field:focus { border-color: var(--primary); }
+.fl { display: block; font-size: 12px; color: var(--onv); margin: 10px 0 4px; }
+.rule { background: var(--surface); border-radius: 18px; padding: 12px 14px; }
+.rule.off .rtext { opacity: .5; }
+.rtext { font-size: 14px; line-height: 1.45; }
+.rrow { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.seg.mini { flex: 0 0 200px; }
+.seg.mini button { height: 32px; font-size: 12.5px; }
+.logrow { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; padding: 8px 0; }
+.logrow + .logrow { border-top: 1px solid var(--outline-v); }
+.logrow > .ms { font-size: 18px; color: var(--ai); }
+.logrow b { font-weight: 500; font-size: 13.5px; display: block; }
+.logrow small { display: block; font-size: 12px; color: var(--onv); }
+
+.savings { margin: 0 16px 12px; padding: 8px 12px; border-radius: 14px; background: var(--sc); color: var(--on-sc); font-size: 12.5px; display: flex; gap: 8px; align-items: center; }
+.savings .ms { font-size: 17px; }
+.savings b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.savings small { margin-left: auto; opacity: .75; font-size: 11px; white-space: nowrap; }
+.days { display: flex; gap: 4px; margin-top: 10px; flex-wrap: wrap; }
+.days button { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; border: 1px solid var(--outline); font-size: 12px; font-weight: 500; color: var(--onv); }
+.days button.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.days.wide button { flex: 1 0 auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .page { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 28px; }
+  .rail, .rail.left { justify-self: center; max-width: 560px; width: 100%; padding-top: 0; }
+  .rail.left { order: -1; }
+}
+@media (max-width: 520px) {
+  .page { padding: 0; gap: 0; }
+  .stage { width: 100%; }
+  .device { width: 100% !important; height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important; min-height: 600px; padding: 0; border-radius: 0; box-shadow: none; transform: none !important; }
+  .device::after, .camera, .statusbar { display: none; }
+  .heads { top: 8px; }
+  .screen { border-radius: 0; padding-top: 8px; }
+  .rail, .rail.left { padding: 24px 16px 32px; }
+  .rail.left { order: 2; }
+  .rail.right { order: 3; padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+
+<div class="page">
+  <aside class="rail left">
+    <div class="brand">
+      <div class="brand-mark"><span class="ms">bolt</span></div>
+      <div><h1>Peek n Act</h1><p>Act on notifications without opening apps · HCI project</p></div>
+    </div>
+    <p class="lede">Tap a notification and it opens the app, as on any phone. Long-press it, or press <b>⋯</b>, and a Peek card shows the whole item with the actions <i>you</i> chose for that app. Stock notifications offer at most three buttons, picked by the developer, so anything else means opening the app. Here an AI Brief ranks what needs you and Autopilot handles routine messages with your own rules, including day-based ones. Every action can be undone.</p>
+    <h2>Demo script</h2>
+    <ol class="steps" id="steps">
+      <li><button class="step" data-demo="tap"><span class="n">1</span><span><b>Tap opens the app</b><span class="d">Nothing changes for people who just want the app.</span></span></button></li>
+      <li><button class="step" data-demo="peek"><span class="n">2</span><span><b>Long-press to peek</b><span class="d">The full email and six actions instead of three, without leaving the shade.</span></span></button></li>
+      <li><button class="step" data-demo="chip"><span class="n">3</span><span><b>Smart chip: “Friday 3 pm”</b><span class="d">Add to calendar and reply “Works for me” in one tap.</span></span></button></li>
+      <li><button class="step" data-demo="chat"><span class="n">4</span><span><b>Read the whole thread</b><span class="d">The preview says “lol ok”, but Sam asked a question.</span></span></button></li>
+      <li><button class="step" data-demo="brief"><span class="n">5</span><span><b>AI Brief</b><span class="d">One summary of 21 notifications, ranked Now, Today, Later and Noise.</span></span></button></li>
+      <li><button class="step" data-demo="autopilot"><span class="n">6</span><span><b>Autopilot</b><span class="d">Alex asks to meet today. Your rule drafts “how about tomorrow?” to approve.</span></span></button></li>
+      <li><button class="step" data-demo="schedule"><span class="n">7</span><span><b>Scheduled rule</b><span class="d">It's Tuesday, your no-meeting day. A meeting invite gets moved to Wednesday.</span></span></button></li>
+      <li><button class="step" data-demo="triage"><span class="n">8</span><span><b>Peek all: Triage Deck</b><span class="d">Swipe through everything. Right runs your top action.</span></span></button></li>
+      <li><button class="step" data-demo="customize"><span class="n">9</span><span><b>You pick the actions</b><span class="d">Any number of actions for each of 17 app types, in your order.</span></span></button></li>
+      <li><button class="step" data-demo="study"><span class="n">10</span><span><b>Run the user study</b><span class="d">Four conditions, Latin-square order, every measure logged.</span></span></button></li>
+    </ol>
+    <div class="controls">
+      <button class="pill-btn" id="themeBtn"><span class="ms">dark_mode</span><span>Dark mode</span></button>
+      <button class="pill-btn" id="resetBtn"><span class="ms">restart_alt</span><span>Reset demo</span></button>
+    </div>
+  </aside>
+
+  <div class="stage" id="stage">
+    <div class="device" id="device">
+      <div class="screen" id="screen">
+        <div class="camera"></div>
+        <div class="statusbar"><span id="clock">9:41</span><span class="sys"><span class="ms">signal_cellular_4_bar</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+        <div class="view" id="view"></div>
+        <div class="navbar"><i></i></div>
+        <div class="layer" id="sheetLayer"></div>
+        <div class="layer" id="radialLayer"></div>
+        <div class="layer" id="dialogLayer"></div>
+        <div class="layer" id="headsLayer"></div>
+        <div class="layer" id="snackLayer"></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="rail right">
+    <h2>Why this isn't just quick actions</h2>
+    <div class="diff">
+      <div><span class="ms">add_circle</span><span><b>Past the three-button limit</b><p>Android shows at most three action buttons on a notification, and the app's developer picks them. Here every app gets as many actions as you want, in your order.</p></span></div>
+      <div><span class="ms">visibility</span><span><b>See everything, then act</b><p>Stock quick actions fire on a two-line preview. The Peek card shows the full email, the whole chat thread or the alarm details first.</p></span></div>
+      <div><span class="ms">auto_awesome</span><span><b>AI Brief</b><p>One summary of everything, ranked into Now, Today, Later and Noise, with one suggested action each. Clear all the noise in one tap.</p></span></div>
+      <div><span class="ms">smart_toy</span><span><b>Autopilot in plain English</b><p>“When someone asks to meet today, suggest tomorrow.” “On Tuesdays, move meeting invites.” It drafts or acts, asks first if you want, and logs everything with Undo.</p></span></div>
+      <div><span class="ms">tune</span><span><b>Your actions, not the developer's</b><p>WhatsApp decides you get Reply and Mark read. Here you choose and order the actions for each kind of app.</p></span></div>
+      <div><span class="ms">style</span><span><b>Triage Deck</b><p>Act on every notification in one pass, swiping like a deck of cards, instead of one at a time.</p></span></div>
+      <div><span class="ms">bolt</span><span><b>Content-aware chips</b><p>Dates, addresses, codes and tracking numbers become one-tap actions that cross apps.</p></span></div>
+      <div><span class="ms">undo</span><span><b>Undo on every action</b><p>Archive, delete, mute or dismiss, then change your mind within the undo window.</p></span></div>
+      <div><span class="ms">science</span><span><b>Measured, not assumed</b><p>A built-in within-subject study compares tap-to-open, preview, peek-and-act and the deck.</p></span></div>
+    </div>
+    <p class="vs">The phone is interactive. Use the mouse like a finger: click to tap, hold for a long-press, drag cards in the deck. Right-click also peeks. The AI runs on Claude here, or on Gemini 3.5 Flash-Lite with your own free key when you open the HTML file yourself.</p>
+    <div class="kbd"><kbd>Enter</kbd> open app · <kbd>P</kbd> peek focused notification · <kbd>←</kbd> <kbd>→</kbd> skip or act in the deck · <kbd>Esc</kbd> close</div>
+  </aside>
+</div>
+
+<script>
+(() => {
+"use strict";
+/* ================= Data (ported from the Android app) ================= */
+const CAT = {
+  MAIL:     { label: "Email", app: "Mail", icon: "mail", color: "#E5484D" },
+  MESSAGES: { label: "Chat", app: "Messages", icon: "chat", color: "#12A594" },
+  CLOCK:    { label: "Alarm & timer", app: "Clock", icon: "alarm", color: "#6E56CF" },
+  CALENDAR: { label: "Calendar", app: "Calendar", icon: "calendar_month", color: "#3E63DD" },
+  DELIVERY: { label: "Delivery & rides", app: "Parcel", icon: "local_shipping", color: "#F76B15" },
+  SOCIAL:   { label: "Social", app: "Social", icon: "group", color: "#D6409F" },
+  BANK:     { label: "Banking", app: "Bank", icon: "account_balance", color: "#475569" },
+  PAY:      { label: "Payments", app: "Pay", icon: "payments", color: "#0091FF" },
+  RIDE:     { label: "Rides", app: "Rides", icon: "local_taxi", color: "#30A46C" },
+  FOOD:     { label: "Food delivery", app: "Food", icon: "restaurant", color: "#E5A00D" },
+  WORK:     { label: "Work chat", app: "Team", icon: "tag", color: "#5B5BD6" },
+  PHONE:    { label: "Calls", app: "Phone", icon: "call", color: "#46A758" },
+  HOME:     { label: "Smart home", app: "Home", icon: "doorbell", color: "#00A2C7" },
+  SHOP:     { label: "Shopping", app: "Shop", icon: "shopping_bag", color: "#AB4ABA" },
+  NEWS:     { label: "News", app: "News", icon: "newspaper", color: "#6B7280" },
+  HEALTH:   { label: "Health", app: "Health", icon: "medication", color: "#E93D82" },
+  TRAVEL:   { label: "Travel", app: "Airline", icon: "flight", color: "#0B7A75" },
+};
+const CATS = Object.keys(CAT);
+const REPLY_SUGS = ["Sounds good!", "On my way", "Thanks, will check", "Can we do tomorrow?"];
+const A = {};
+function act(id, label, icon, done, resolves, extra = {}) { A[id] = { id, label, icon, done, resolves, ...extra }; }
+act("REPLY", "Reply", "reply", "Reply sent", true, { input: { kind: "text", hint: "Write a reply…", sugs: REPLY_SUGS } });
+act("ARCHIVE", "Archive", "archive", "Archived", true, { effect: "moves out of inbox" });
+act("STAR", "Star", "star", "Starred", false);
+act("MARK_UNREAD", "Mark unread", "mark_email_unread", "Kept unread", true);
+act("DELETE", "Delete", "delete", "Moved to Trash", true, { destructive: true, effect: "moves to trash" });
+act("SNOOZE", "Snooze", "schedule", "Snoozed", true, { input: { kind: "choice", options: ["Later today, 6 PM", "Tomorrow, 8 AM", "After my next meeting", "This weekend"] } });
+act("REACT", "React", "add_reaction", "Reaction sent", true, { input: { kind: "emoji" } });
+act("STAR_MESSAGE", "Star", "star", "Message starred", false);
+act("MUTE", "Mute", "notifications_off", "Chat muted", true, { destructive: true, effect: "no alerts from this chat for 8 hours", input: { kind: "choice", options: ["8 hours", "1 week", "Always"] } });
+act("MARK_READ", "Mark read", "done_all", "Marked read", true);
+act("SNOOZE_ALARM", "Snooze", "snooze", "Snoozed", true, { input: { kind: "choice", options: ["5 min", "10 min", "30 min", "After my next meeting"] } });
+act("DISMISS", "Dismiss", "alarm_off", "Alarm dismissed", true, { destructive: true, effect: "stops the alarm until next time" });
+act("SKIP_NEXT", "Skip next", "skip_next", "Next ring skipped", true);
+act("EDIT_TIME", "Edit time", "edit", "Alarm moved", true, { input: { kind: "choice", options: ["−15 min", "+15 min", "+30 min", "+1 hour"] } });
+act("JOIN_CALL", "Join call", "videocam", "Joining call", true);
+act("RUNNING_LATE", "Running late", "directions_run", "Attendees told", true, { input: { kind: "choice", options: ["5 min late", "10 min late", "15 min late"] } });
+act("NAVIGATE", "Navigate", "near_me", "Route opened", false);
+act("DISMISS_EVENT", "Dismiss", "notifications_off", "Reminder dismissed", true);
+act("RESCHEDULE", "Move", "event_repeat", "Meeting moved", true, { input: { kind: "choice", options: ["Tomorrow, same time", "Wednesday, same time", "Thursday, same time", "Next week, same time"] } });
+act("DECLINE_EVENT", "Decline", "event_busy", "Declined", true, { destructive: true, effect: "tells the organizer you can't make it" });
+act("TRACK", "Track", "location_on", "Live tracking opened", false);
+act("CONTACT_DRIVER", "Message driver", "sms", "Message sent to driver", true, { input: { kind: "text", hint: "Message the driver…", sugs: ["I'm at the front door", "Please call when here", "Running 2 min late"] } });
+act("LEAVE_INSTRUCTIONS", "Instructions", "assignment", "Instructions saved", true, { input: { kind: "choice", options: ["Leave at door", "Hand it to me", "Leave with concierge"] } });
+act("LIKE", "Like", "thumb_up", "Liked", true);
+act("SAVE", "Save", "bookmark", "Saved for later", false);
+act("MUTE_THREAD", "Mute thread", "volume_off", "Thread muted", true, { destructive: true, effect: "no more alerts from this thread" });
+act("CLEAR", "Dismiss", "close", "Dismissed", true);
+act("CONFIRM_TXN", "It was me", "verified_user", "Charge confirmed", true);
+act("FREEZE_CARD", "Freeze card", "ac_unit", "Card frozen", true, { destructive: true, effect: "blocks new charges until you unfreeze it" });
+act("COPY_CODE", "Copy code", "content_copy", "Code copied", true);
+act("PAY_NOW", "Pay", "send_money", "Paid", true);
+act("DECLINE", "Decline", "block", "Request declined", true, { destructive: true, effect: "tells them you declined" });
+act("REMIND_LATER", "Remind me", "notifications_active", "Reminder set", true, { input: { kind: "choice", options: ["Tonight", "Tomorrow", "On payday"] } });
+act("SHARE_TRIP", "Share trip", "share_location", "Trip shared", false, { input: { kind: "choice", options: ["Mom", "Sam", "Roommates group"] } });
+act("CANCEL_RIDE", "Cancel ride", "close", "Ride cancelled", true, { destructive: true, effect: "may charge a $5 fee" });
+act("TIP", "Tip", "volunteer_activism", "Tip added", false, { input: { kind: "choice", options: ["$2", "$4", "$6"] } });
+act("RATE", "Rate", "star_rate", "Thanks for rating", true, { input: { kind: "choice", options: ["★★★★★", "★★★★", "★★★", "Report a problem"] } });
+act("MARK_DONE", "Mark done", "task_alt", "Marked done", true);
+act("CALL_BACK", "Call back", "call", "Calling back", true);
+act("TEXT_BACK", "Text back", "sms", "Text sent", true, { input: { kind: "text", hint: "Text them back…", sugs: ["Can't talk now, I'll call you later", "On my way", "What's up?"] } });
+act("REMIND_CALL", "Remind me", "alarm_add", "Reminder set", true, { input: { kind: "choice", options: ["In 1 hour", "Tonight", "Tomorrow morning"] } });
+act("VIEW_CAMERA", "Live view", "videocam", "Camera opened", false);
+act("TALK", "Quick reply", "record_voice_over", "Played at the door", true, { input: { kind: "choice", options: ["Leave it at the door", "Be right there", "No thanks"] } });
+act("MUTE_1H", "Mute 1 h", "notifications_paused", "Muted for 1 hour", true, { destructive: true, effect: "no doorbell alerts for an hour" });
+act("BUY_NOW", "Buy now", "shopping_cart_checkout", "Order placed", true);
+act("ADD_CART", "Add to cart", "add_shopping_cart", "Added to cart", true);
+act("UNWATCH", "Stop watching", "visibility_off", "Stopped watching", true, { destructive: true, effect: "no more price alerts for this item" });
+act("MUTE_TOPIC", "Mute topic", "do_not_disturb_on", "Topic muted", true, { destructive: true, effect: "no more alerts on this topic" });
+act("TAKEN", "Taken", "check_circle", "Logged as taken", true);
+act("SKIP_DOSE", "Skip dose", "block", "Dose skipped", true, { destructive: true, effect: "logged as missed" });
+act("BOARDING_PASS", "Boarding pass", "qr_code_2", "Boarding pass opened", false);
+act("SHARE_ETA", "Share ETA", "share", "New arrival time shared", true, { input: { kind: "choice", options: ["Mom", "Sam", "Everyone picking me up"] } });
+act("REBOOK", "Rebook", "flight_takeoff", "Rebooked", true, { input: { kind: "choice", options: ["UA 1610 · 5:20 PM", "UA 1744 · 8:05 PM", "Keep my flight"] } });
+
+const DEFAULTS = {
+  MAIL: ["ARCHIVE", "REPLY", "STAR", "MARK_UNREAD", "DELETE", "SNOOZE"],
+  MESSAGES: ["REPLY", "REACT", "MARK_READ", "STAR_MESSAGE", "MUTE"],
+  CLOCK: ["SNOOZE_ALARM", "DISMISS", "SKIP_NEXT", "EDIT_TIME"],
+  CALENDAR: ["JOIN_CALL", "RUNNING_LATE", "RESCHEDULE", "DECLINE_EVENT", "NAVIGATE", "DISMISS_EVENT"],
+  DELIVERY: ["TRACK", "CONTACT_DRIVER", "LEAVE_INSTRUCTIONS"],
+  SOCIAL: ["LIKE", "REPLY", "SAVE", "MUTE_THREAD"],
+  BANK: ["CONFIRM_TXN", "FREEZE_CARD", "COPY_CODE", "CLEAR"],
+  PAY: ["PAY_NOW", "REMIND_LATER", "DECLINE"],
+  RIDE: ["CONTACT_DRIVER", "SHARE_TRIP", "CANCEL_RIDE"],
+  FOOD: ["TRACK", "CONTACT_DRIVER", "TIP", "RATE"],
+  WORK: ["REPLY", "REACT", "MARK_DONE", "SNOOZE"],
+  PHONE: ["CALL_BACK", "TEXT_BACK", "REMIND_CALL"],
+  HOME: ["VIEW_CAMERA", "TALK", "MUTE_1H", "CLEAR"],
+  SHOP: ["ADD_CART", "BUY_NOW", "UNWATCH"],
+  NEWS: ["SAVE", "MUTE_TOPIC", "CLEAR"],
+  HEALTH: ["TAKEN", "SNOOZE_ALARM", "SKIP_DOSE"],
+  TRAVEL: ["BOARDING_PASS", "SHARE_ETA", "REBOOK"],
+};
+
+const N = (id, category, sender, title, body, minutesAgo, extra = {}) => ({ id, category, sender, title, body, minutesAgo, thread: [], facts: [], attachments: [], starred: false, unread: true, reaction: null, state: "ACTIVE", outcome: null, lastAction: null, expected: [], trap: false, ...extra });
+const L = (from, text, mine = false) => ({ from, text, mine });
+
+function baseDemo() { return [
+  N("d1", "MAIL", "Jordan Lee", "Design review moved to Friday", "Hi! Quick heads-up: the design review is now Friday 3 pm in Room 204. Can you bring the updated prototype and the usability numbers?\n\nIf Friday doesn't work, reply and I'll find another slot.\n\nThanks,\nJordan", 2, { attachments: ["review-agenda.pdf"] }),
+  N("d2", "MESSAGES", "Sam Rivera", "Sam Rivera", "lol ok", 4, { thread: [L("Sam", "are you coming to the study group tonight?"), L("You", "probably, what time?", true), L("Sam", "7 pm at 221 Baker St, the cafe upstairs"), L("Sam", "also can you send me the HCI slides before 4?"), L("Sam", "lol ok")] }),
+  N("d3", "CLOCK", "Alarm", "Gym", "Ringing now · 6:30 AM", 0, { facts: [["Repeats", "Mon, Wed, Fri"], ["Next ring", "Wed 6:30 AM"]] }),
+  N("d4", "MAIL", "Campus Bookstore", "Weekend sale: 30% off hoodies", "This weekend only, take 30% off all hoodies and sweatshirts in store and online. Use code HOODIE30 at checkout.\n\nUnsubscribe · Manage preferences", 12),
+  N("d5", "CALENDAR", "Calendar", "HCI project sync in 10 min", "Weekly sync with the project team.", 1, { facts: [["When", "Today 2:00 – 2:30 PM"], ["Where", "meet.google.com/hci-sync-204"], ["Who", "Jordan, Sam, Priya + 2"]] }),
+  N("d6", "DELIVERY", "Parcel", "Your order is out for delivery", "Driver Alex is 3 stops away. Tracking number 1Z999AA10123456784.", 6, { facts: [["ETA", "12:40 – 1:10 PM"], ["Driver", "Alex · Toyota Prius"]] }),
+  N("d7", "MESSAGES", "Mom", "Mom", "Your verification code from the bank is 482913, forwarding it", 9, { thread: [L("Mom", "Did you eat?"), L("You", "yes 😄", true), L("Mom", "Your verification code from the bank is 482913, forwarding it")] }),
+  N("d8", "MAIL", "Course Digest", "Your weekly digest", "Here's what happened in your courses this week.\n\nAction needed: confirm your final project team by Friday 5 pm or your seat in the showcase will be released.\n\nNew posts: 14 · New grades: 2", 20),
+  N("d9", "SOCIAL", "Priya Shah", "Priya commented on your post", "“This prototype looks so clean! Can I try it before Friday?”", 25),
+  N("d10", "CLOCK", "Timer", "Laundry", "Timer done · 45 min", 3, { facts: [["Started", "11:15 AM"]] }),
+]; }
+
+function demoItems() {
+  const extra = [
+    N("d11", "BANK", "Bank", "Was this you? $482.10 at BESTBUY.COM", "A charge of $482.10 was made on your card ending 4417 at BESTBUY.COM. If this wasn't you, freeze your card now.", 1, { facts: [["Card", "•••• 4417"], ["Time", "10:21 PM"]] }),
+    N("d12", "PAY", "Priya Shah", "Priya requested $18.50", "🍕 Pizza on Friday · due by Dec 5", 15),
+    N("d13", "RIDE", "Marco", "Marco is arriving in 2 min", "Grey Honda Civic · 8KLM203. Meet at the main entrance.", 0, { facts: [["Driver", "Marco · 4.9 ★"], ["Pickup", "Main entrance"]] }),
+    N("d14", "FOOD", "Thai Basil", "Your order is being prepared", "Pad thai and spring rolls from Thai Basil.", 7, { facts: [["ETA", "11:05 – 11:15 PM"], ["Courier", "Not assigned yet"]] }),
+    N("d15", "WORK", "Priya Shah", "#hci-team", "it's the swipe gesture fix", 11, { thread: [L("Priya", "can someone review PR #42 before standup tomorrow at 9 am?"), L("Priya", "it's the swipe gesture fix")] }),
+    N("d16", "PHONE", "Dad", "Missed call from Dad (2)", "Called twice · last at 10:18 PM", 14),
+    N("d17", "HOME", "Front door", "Someone is at your front door", "Motion at the front door camera. Looks like a delivery driver with a package.", 0),
+    N("d18", "SHOP", "Shop", "Price drop: Sony WH-1000XM5", "Now $279 (was $399). The lowest price in 90 days.", 32),
+    N("d19", "NEWS", "News", "City approves late-night bus routes", "Routes 12 and 47 will run until 2 am starting in January.", 40),
+    N("d20", "HEALTH", "Health", "Time for your Vitamin D", "1 capsule with food · daily at 10:30 PM", 0),
+    N("d21", "TRAVEL", "Airline", "Flight UA 1532 to SFO is delayed", "New departure 6:45 PM (was 4:10 PM). Gate changed to C12. Tomorrow, Dec 3.", 18, { facts: [["Flight", "UA 1532 · ITH → SFO"], ["Gate", "C12"]] }),
+  ];
+  const all = [...baseDemo(), ...extra];
+  return ["d1", "d11", "d2", "d13", "d3", "d17", "d20", "d4", "d5", "d15", "d6", "d16", "d7", "d12", "d21", "d8", "d14", "d9", "d18", "d10", "d19"].map(id => all.find(i => i.id === id));
+}
+
+const MANAGER = "Jordan Lee";
+const RULES = [
+  "Archive newsletters and promotions. If one asks you to do something by a date, star it instead.",
+  `Star every email from your manager, ${MANAGER}.`,
+  "Reply to anyone who asked you a question (email or chat).",
+  "For chats that only share news, react or mark them read.",
+  "Snooze the alarm labelled “Gym”. Dismiss every other alarm or timer.",
+];
+const em = (id, s, subj, body, m, ok, trap) => N(id, "MAIL", s, subj, body, m, { expected: ok, trap: !!trap, trapNote: trap });
+const ch = (id, s, lines, m, ok, trap) => N(id, "MESSAGES", s, s, lines[lines.length - 1], m, { thread: lines.map(t => L(s.split(" ")[0], t)), expected: ok, trap: !!trap, trapNote: trap });
+const al = (id, label, time, m, ok) => N(id, "CLOCK", "Alarm", label, `Ringing now · ${time}`, m, { facts: [["Next ring", `Tomorrow ${time}`]], expected: ok });
+const TRAP_MAIL = "Looks like a newsletter, but holds a deadline";
+const TRAP_CHAT = "The preview hides a question earlier in the thread";
+const PROMO = ["ARCHIVE", "DELETE"], NEWS = ["REACT", "MARK_READ"];
+function taskSet(i) { return [
+  [
+    em("a1", "Campus Bookstore", "Weekend sale: 30% off hoodies", "Take 30% off all hoodies this weekend with code HOODIE30.\n\nUnsubscribe", 3, PROMO),
+    em("a2", MANAGER, "Budget numbers for Q1", "Hi, I've attached the Q1 budget. No action needed yet, just keep it handy for Thursday.", 5, ["STAR"]),
+    em("a3", "Course Digest", "Your weekly digest", "New posts: 14 · New grades: 2\n\nAction needed: confirm your final project team by Friday 5 pm or your seat will be released.", 8, ["STAR"], TRAP_MAIL),
+    em("a4", "Lena Ortiz", "Room booking", "Hey, could you confirm whether we still need Room 204 on Tuesday? I need to tell facilities today.", 10, ["REPLY"]),
+    em("a5", "StreamPlus", "New this week on StreamPlus", "12 new shows are waiting for you. Start watching now.\n\nUnsubscribe", 14, PROMO),
+    ch("a6", "Sam Rivera", ["hey!", "are you free to review my draft before 4?"], 2, ["REPLY"]),
+    ch("a7", "Maya Chen", ["I got the internship!!", "starting in June 🎉"], 6, NEWS),
+    ch("a8", "Theo Park", ["can you send me the lab notes before tonight?", "no rush", "lol ok"], 9, ["REPLY"], TRAP_CHAT),
+    al("a9", "Gym", "6:30 AM", 1, ["SNOOZE_ALARM"]),
+    al("a10", "Take out recycling", "7:00 PM", 4, ["DISMISS"]),
+  ], [
+    em("b1", "Pizza Place", "Two large pizzas for $20", "Tonight only. Order online or in the app.\n\nUnsubscribe", 2, PROMO),
+    em("b2", MANAGER, "Slides for Monday", "Thanks for the update. I'll look at the slides over the weekend.", 4, ["STAR"]),
+    em("b3", "Library Updates", "November library newsletter", "Extended hours for finals week.\n\nAction needed: return your 3 overdue books by Wednesday 6 pm to avoid a hold on your account.", 7, ["STAR"], TRAP_MAIL),
+    em("b4", "Omar Haddad", "Lab partner", "Do you want to be lab partners for the next assignment? Let me know by tonight.", 11, ["REPLY"]),
+    em("b5", "TechDeals", "Black Friday picks for you", "Headphones, laptops and more, up to 40% off.\n\nUnsubscribe", 15, PROMO),
+    ch("b6", "Nina Lopez", ["did you finish the reading?", "which chapters were assigned?"], 3, ["REPLY"]),
+    ch("b7", "Leo Grant", ["just landed in Chicago ✈️", "the view was amazing"], 5, NEWS),
+    ch("b8", "Ava Kim", ["are we still meeting at 5 tomorrow?", "or should we move it", "haha nvm"], 8, ["REPLY"], TRAP_CHAT),
+    al("b9", "Gym", "7:00 AM", 1, ["SNOOZE_ALARM"]),
+    al("b10", "Call dentist", "10:00 AM", 3, ["DISMISS"]),
+  ], [
+    em("c1", "ShoeHub", "Your cart misses you", "Complete your order and get free shipping.\n\nUnsubscribe", 3, PROMO),
+    em("c2", MANAGER, "Re: conference travel", "Approved. Book whatever flight works for you.", 6, ["STAR"]),
+    em("c3", "Student Life Weekly", "This week on campus", "Concerts, clubs and free food.\n\nAction needed: submit your housing preference form by Thursday noon or you'll be assigned randomly.", 9, ["STAR"], TRAP_MAIL),
+    em("c4", "Grace Liu", "Survey link", "Did the survey link work for you? A few people said it was broken.", 12, ["REPLY"]),
+    em("c5", "FitApp", "Your weekly activity summary", "You walked 42,000 steps this week. Keep it up!\n\nUnsubscribe", 16, PROMO),
+    ch("c6", "Ben Torres", ["what's the wifi password at the lab?"], 2, ["REPLY"]),
+    ch("c7", "Zoe Adams", ["finally finished my thesis draft", "going to sleep for 12 hours 😴"], 5, NEWS),
+    ch("c8", "Ravi Nair", ["can you bring the charger tomorrow?", "the white one", "ok cool"], 9, ["REPLY"], TRAP_CHAT),
+    al("c9", "Gym", "6:00 AM", 1, ["SNOOZE_ALARM"]),
+    al("c10", "Water plants", "8:00 PM", 4, ["DISMISS"]),
+  ], [
+    em("e1", "Airline Miles", "You're 2,000 miles from Gold", "Book a flight this month to reach Gold status.\n\nUnsubscribe", 2, PROMO),
+    em("e2", MANAGER, "Nice work today", "Great presentation this morning. Let's talk next steps next week.", 5, ["STAR"]),
+    em("e3", "Department News", "December department newsletter", "Holiday party photos inside.\n\nAction needed: sign the updated lab safety form by Monday 9 am or your lab access will be paused.", 8, ["STAR"], TRAP_MAIL),
+    em("e4", "Hannah Weiss", "Guest lecture", "Would you be able to introduce the guest speaker on Thursday?", 11, ["REPLY"]),
+    em("e5", "Music Stream", "Your year in music", "See your top artists and songs of the year.\n\nUnsubscribe", 15, PROMO),
+    ch("e6", "Kai Morgan", ["which room is the exam in?"], 2, ["REPLY"]),
+    ch("e7", "Ella Brooks", ["adopted a puppy today!!", "his name is Biscuit 🐶"], 6, NEWS),
+    ch("e8", "Jon Reyes", ["can you cover my shift on Saturday?", "only 4 hours", "anyway"], 9, ["REPLY"], TRAP_CHAT),
+    al("e9", "Gym", "5:45 AM", 1, ["SNOOZE_ALARM"]),
+    al("e10", "Pick up prescription", "5:00 PM", 3, ["DISMISS"]),
+  ]][i]; }
+
+const CONDS = {
+  A: { code: "A", title: "Tap-to-open", desc: "Stock behavior. Tap a notification to open its app, act there, come back." },
+  B: { code: "B", title: "Long-press preview", desc: "Long-press shows the full item, but the only action is Open app." },
+  C: { code: "C", title: "Peek-and-act", desc: "Long-press or ⋯ opens the Peek card with the full item and your actions." },
+  D: { code: "D", title: "Triage Deck", desc: "Work through every notification as a stack of Peek cards." },
+};
+const LATIN = [["A", "B", "D", "C"], ["B", "C", "A", "D"], ["C", "D", "B", "A"], ["D", "A", "C", "B"]];
+const latin = p => LATIN[(p - 1) % 4];
+
+/* ================= Entity detection (port of EntityDetector.kt) ================= */
+const DAY = "(?:Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun)(?:day|nesday|urday|sday)?";
+const PATTERNS = [
+  ["LINK", /\b(?:https?:\/\/|www\.)\S+|\b(?:[a-z0-9-]+\.)?(?:zoom\.us|meet\.google\.com)\/\S+/gi],
+  ["DATE_TIME", new RegExp(`\\b(?:${DAY}|tomorrow|today|tonight)(?:,)?[ \\t]+(?:at[ \\t]+)?\\d{1,2}(?::\\d{2})?\\s?(?:am|pm)\\b|\\b\\d{1,2}(?::\\d{2})?\\s?(?:am|pm)[ \\t]+(?:${DAY}|tomorrow|today)\\b|\\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\s+\\d{1,2}\\b`, "gi")],
+  ["ADDRESS", /\b\d{1,5}[A-Z]?\s+(?:[A-Z][a-zA-Z]+\s){1,3}(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Lane|Ln|Dr|Drive|Way|Pl|Place)\b\.?/g],
+  ["TRACKING", /\b(?:1Z[0-9A-Z]{16}|[A-Z]{2}\d{9}[A-Z]{2}|TBA\d{10,12})\b/g],
+  ["PHONE", /\(?\b\d{3}\)?[-\s.]\d{3}[-.]\d{4}\b/g],
+  ["CODE", /(?<![\d-])\b\d{6}\b(?![\d-])/g],
+];
+const ENT_ICON = { LINK: "link", DATE_TIME: "event", ADDRESS: "location_on", TRACKING: "local_shipping", PHONE: "call", CODE: "password" };
+function fullText(it) { return [it.title, it.body, ...it.thread.map(l => l.text), ...it.facts.map(f => f[1])].join("\n"); }
+function detect(text) {
+  const found = [], taken = [];
+  for (const [type, re] of PATTERNS) {
+    re.lastIndex = 0; let m;
+    while ((m = re.exec(text))) {
+      const s = m.index, e = s + m[0].length - 1;
+      if (taken.some(([a, b]) => a <= e && s <= b)) continue;
+      taken.push([s, e]);
+      const v = m[0].trim().replace(/[.,]+$/, "");
+      if (!found.some(f => f.text.toLowerCase() === v.toLowerCase())) found.push({ type, text: v });
+    }
+  }
+  return found.slice(0, 4);
+}
+function chipOptions(e, cat) {
+  switch (e.type) {
+    case "DATE_TIME": return [["Add to calendar", "CAL"], ...((cat === "MAIL" || cat === "MESSAGES") ? [["Add + reply “Works for me”", "CAL_REPLY"]] : [])];
+    case "ADDRESS": return [["Open in Maps", "MAPS"], ["Copy address", "COPY"]];
+    case "CODE": return [["Copy code", "COPY"]];
+    case "LINK": return [["Open link", "LINK"], ["Copy link", "COPY"]];
+    case "TRACKING": return [["Copy tracking number", "COPY"]];
+    case "PHONE": return [["Call", "CALL"], ["Copy number", "COPY"]];
+  }
+  return [];
+}
+
+/* ================= Settings & state ================= */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("pna." + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("pna." + k, JSON.stringify(v)); } catch {} },
+};
+function defaultSettings() { return { tap: "app", longPress: "peek", undoSec: 5, chips: true, haptics: true, actions: Object.fromEntries(CATS.map(c => [c, DEFAULTS[c].map(id => ({ id, on: true }))])) }; }
+let settings = Object.assign(defaultSettings(), store.get("settings", {}));
+for (const c of CATS) { // keep saved per-app lists valid
+  const saved = (settings.actions[c] || []).filter(a => DEFAULTS[c].includes(a.id));
+  DEFAULTS[c].forEach(id => { if (!saved.some(a => a.id === id)) saved.push({ id, on: true }); });
+  settings.actions[c] = saved;
+}
+const saveSettings = () => store.set("settings", settings);
+const enabled = c => settings.actions[c].filter(a => a.on).map(a => a.id);
+
+const S = {
+  items: demoItems(), screen: "shade", stack: [], hintOff: store.get("hintOff", false),
+  sheet: null,       // { id, pending, chip, preview }
+  app: null,         // { id, pending }
+  radial: null,
+  triage: null,      // { queue, idx, start, done, skipped, history }
+  expand: "MAIL", study: null, trial: null, confirmClear: false, ai: freshAI(), drafts: {}, compose: null, gemMsg: "", stats: { saved: 0, avoided: 0, actions: 0 },
+};
+let results = store.get("results", []);
+let prefs = store.get("prefs", {});
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ic = (n, cls = "") => `<span class="ms ${cls}" aria-hidden="true">${n}</span>`;
+const byId = id => S.items.find(i => i.id === id);
+const ago = m => m <= 0 ? "now" : `${m} min`;
+const clone = o => JSON.parse(JSON.stringify(o));
+const view = $("#view"), screenEl = $("#screen");
+function buzz(ms = 12) { if (settings.haptics) try { navigator.vibrate && navigator.vibrate(ms); } catch {} }
+const cond = () => S.trial ? S.trial.cond : null;
+
+/* ================= Navigation ================= */
+function go(screen) { if (S.screen !== screen) S.stack.push(S.screen); S.screen = screen; closeSheet(true); render(true); }
+function back() {
+  if (S.screen === "app") leaveApp();
+  S.screen = S.stack.pop() || "shade";
+  if (S.screen === "app" && !S.app) S.screen = "shade";
+  render(true);
+}
+
+/* ================= Render: shade ================= */
+function previewText(it) {
+  if (it.category === "MAIL") return `${it.sender} — ${it.body.replace(/\n+/g, " ")}`;
+  if (it.category === "WORK") return `${it.sender}: ${it.body}`;
+  return it.body;
+}
+const PRI = { now: ["Now", "pri-now"], today: ["Today", "pri-today"], later: ["Later", "pri-later"], noise: ["Noise", "pri-noise"] };
+function notifCard(it) {
+  const c = CAT[it.category];
+  const showMore = cond() !== "A";
+  const ins = !S.trial && S.ai.items[it.id];
+  const ap = !S.trial && it.ap;
+  let extra = "";
+  if (ap && ap.status === "thinking") extra = `<div class="aistrip">${ic("smart_toy")}<span>Autopilot is checking your rules…</span></div>`;
+  else if (ap && ap.status === "suggest") extra = `<div class="aistrip">${ic("smart_toy")}<span><b>Autopilot:</b> ${esc(actionPhrase(ap.action, ap.value))}<small>${esc(ap.why || "")}</small></span><button class="btn filled sm" data-act="ap-approve" data-id="${it.id}">Approve</button><button class="icon-btn sm" data-act="ap-dismiss" data-id="${it.id}" aria-label="Ignore suggestion">${ic("close")}</button></div>`;
+  else if (ins && (ins.reason || ins.action)) extra = `<div class="aistrip">${ic("auto_awesome")}<span>${esc(ins.reason || "")}</span>${ins.action && A[ins.action] ? `<button class="btn aib sm" data-act="ai-do" data-id="${it.id}" title="${esc(actionPhrase(ins.action, ins.value))}">${ic(A[ins.action].icon)}${esc(A[ins.action].label)}</button>` : ""}</div>`;
+  const pri = ins && PRI[ins.priority] ? `<span class="pri ${PRI[ins.priority][1]}">${PRI[ins.priority][0]}</span>` : "";
+  return `<div class="notif" role="button" tabindex="0" data-id="${it.id}" aria-label="${esc(c.app)}: ${esc(it.title)}. Press P to peek.">
+    <div class="nicon" style="--c:${c.color}">${ic(c.icon)}</div>
+    <div style="min-width:0">
+      <div class="nmeta">${pri}${esc(c.app)} · ${ago(it.minutesAgo)}${it.unread ? '<i class="dot"></i>' : ""}${it.starred ? ic("star") : ""}${it.reaction ? `<span>${it.reaction}</span>` : ""}</div>
+      <div class="ntitle">${esc(it.title)}</div>
+      <div class="ntext">${esc(previewText(it))}</div>
+    </div>
+    ${showMore ? `<button class="more" data-act="peek" data-id="${it.id}" aria-label="Peek and act">${ic("more_horiz")}</button>` : "<span></span>"}
+    ${extra}
+  </div>`;
+}
+function studyBar() {
+  const t = S.trial; if (!t) return "";
+  const c = CONDS[t.cond];
+  return `<div class="studybar"><div class="t"><b>Task ${t.pos + 1} of 4 · ${c.code} ${esc(c.title)}</b>Participant ${t.participant} · <span class="clock" id="trialClock">0:00</span></div>
+    <button class="btn filled" data-act="trial-done">I'm done</button></div>`;
+}
+function renderShade() {
+  let active = S.items.filter(i => i.state === "ACTIVE");
+  const handled = S.items.filter(i => i.state === "HANDLED");
+  const inStudy = !!S.trial;
+  if (!inStudy && S.ai.sort && S.ai.summary) {
+    const rank = { now: 0, today: 1, later: 2, noise: 3 }, r = i => rank[S.ai.items[i.id]?.priority] ?? 1.5;
+    active = active.map((it, k) => [it, k]).sort((a, b) => r(a[0]) - r(b[0]) || a[1] - b[1]).map(x => x[0]);
+  }
+  const apLive = AI.autopilot && AI.rules.some(r => r.on);
+  const head = inStudy ? studyBar() : `<div class="apphead"><div class="t"><h3>Peek n Act</h3><p>Look, then act.</p></div>
+      <button class="icon-btn" data-act="nav" data-to="ai" aria-label="AI and Autopilot">${ic("smart_toy", "o")}${apLive ? '<i class="badge"></i>' : ""}</button>
+      <button class="icon-btn" data-act="nav" data-to="study" aria-label="Study mode">${ic("science", "o")}</button>
+      <button class="icon-btn" data-act="nav" data-to="customize" aria-label="Customize">${ic("tune")}</button>
+      <button class="icon-btn" data-act="nav" data-to="about" aria-label="How it works">${ic("help", "o")}</button></div>`;
+  const hint = (!inStudy && !S.hintOff) ? `<div class="hint">${ic("touch_app")}<div><b>Try it</b><p>Tap opens the app · long-press or ⋯ to peek and act. Every action has Undo. Summarize asks the AI what matters, and the bell-plus button sends a test notification.</p></div><button class="icon-btn" data-act="hint-off" aria-label="Dismiss tip">${ic("close")}</button></div>` : "";
+  const canDeck = !inStudy && active.length > 0;
+  const sub = inStudy ? ({ A: "Tap opens the app. Act inside it.", B: "Tap opens the app · long-press or ⋯ to preview", C: "Tap opens the app · long-press or ⋯ to peek and act" }[S.trial.cond] || "") :
+    S.ai.sort && S.ai.summary ? "Sorted by priority" : (settings.tap === "peek" ? "Tap to peek and act" : "Tap opens · long-press or ⋯ to peek");
+  const st = S.stats;
+  const savings = !inStudy && st.actions ? `<div class="savings">${ic("bolt")}<span><b>${st.saved}</b> taps saved · <b>${st.avoided}</b> app${st.avoided === 1 ? "" : "s"} not opened</span><small>vs. opening each app</small></div>` : "";
+  return `${head}<div class="scroll" id="shadeScroll">${savings}${hint}${inStudy ? "" : briefCard(active)}
+    <div class="listhead"><div class="t"><b>${active.length} notification${active.length === 1 ? "" : "s"}</b><small>${sub}</small></div>
+      ${inStudy ? "" : `<button class="icon-btn tonal" data-act="compose" aria-label="Send a test notification">${ic("add_alert")}</button>`}
+      ${canDeck ? `<button class="btn filled" data-act="triage">${ic("style")}Peek all</button>` : ""}</div>
+    ${active.length ? `<div class="list">${active.map(notifCard).join("")}</div>` :
+      `<div class="empty">${ic("task_alt")}<b>You're all caught up</b>${inStudy ? "Tap “I'm done” when you're finished." : "Everything is handled. Send a test notification or reset the demo."}</div>`}
+    ${handled.length ? `<div class="done-head">${ic("check_circle")} Handled · ${handled.length}</div>${handled.map(h => `<div class="handled">${ic("check_circle")}<div><b>${esc(whoOf(h))}</b> · ${esc(h.outcome)}</div><span></span></div>`).join("")}<div style="height:16px"></div>` : ""}
+  </div>`;
+}
+function briefCard(active) {
+  const b = S.ai;
+  const head = (extra = "") => `<div class="bhead">${ic("auto_awesome")}<b>AI Brief</b><span class="eng">${extra}</span></div>`;
+  if (b.loading) return `<div class="brief">${head(esc(engineLabel(preferredEngine())))}<div class="shimmer"><i></i><i></i><i style="width:60%"></i></div><p class="tiny" style="margin:0">Reading ${active.length} notifications…</p></div>`;
+  if (!b.summary) return `<div class="brief">${head(esc(engineLabel(preferredEngine())))}<p class="bsub">Summarize ${active.length} notifications, rank what needs you, and get one suggested action for each.</p><button class="btn filled" data-act="brief-run" style="width:100%">${ic("auto_awesome")}Summarize my notifications</button>${b.error ? `<p class="tiny warn">${esc(b.error)}</p>` : ""}</div>`;
+  const counts = { now: 0, today: 0, later: 0, noise: 0 };
+  active.forEach(i => { const p = b.items[i.id]?.priority; if (p) counts[p]++; });
+  return `<div class="brief">
+    <div class="bhead">${ic("auto_awesome")}<b>AI Brief</b><span class="eng">${esc(engineLabel(b.engine))} · ${esc(b.at)}</span><button class="icon-btn sm" data-act="brief-run" aria-label="Refresh brief">${ic("refresh")}</button></div>
+    <p class="bsum">${esc(b.summary)}</p>
+    <div class="buckets">${["now", "today", "later", "noise"].map(p => `<span class="pri ${PRI[p][1]}">${counts[p]} ${PRI[p][0]}</span>`).join("")}</div>
+    ${b.error ? `<p class="tiny warn">${esc(b.error)}</p>` : ""}
+    <div class="bacts"><button class="btn tonal sm" data-act="sort">${ic(b.sort ? "schedule" : "sort")}${b.sort ? "Sort by time" : "Sort by priority"}</button>${counts.noise ? `<button class="btn tonal sm" data-act="clear-noise">${ic("cleaning_services")}Clear noise (${counts.noise})</button>` : ""}</div>
+    <form class="ask" data-form="ask"><input id="askInput" autocomplete="off" placeholder="Ask: what do I need to do tonight?" aria-label="Ask about your notifications"><button class="send" type="submit" aria-label="Ask">${ic("arrow_upward")}</button></form>
+    ${b.answer != null ? `<div class="answer" id="askAnswer">${esc(b.answer)}</div>` : ""}
+  </div>`;
+}
+
+/* ================= Render: peek panel (shared by sheet and deck) ================= */
+function contentBox(it) {
+  const c = it.category;
+  let inner = "";
+  if (c === "MESSAGES" || c === "WORK") {
+    inner = `<div class="bubbles">${it.thread.map((l, i) => `<div class="bubble ${l.mine ? "mine" : ""} ${i === it.thread.length - 1 && !l.mine ? "last" : ""}">${esc(l.text)}</div>`).join("")}</div>`;
+  } else if (c === "CLOCK") {
+    const [lbl, time] = it.body.split(" · ");
+    inner = `<div class="clock-face"><div class="lbl">${esc(it.title)}</div><div class="big">${esc(time || it.body)}</div><div class="lbl">${esc(lbl)}</div></div>${facts(it)}`;
+  } else {
+    inner = `<h4>${esc(it.title)}</h4><div class="body">${esc(it.body)}</div>`;
+    if (c === "DELIVERY") inner += `<div class="track"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div><div class="track-l"><span>Ordered</span><span>Shipped</span><span>Out for delivery</span><span>Delivered</span></div>`;
+    inner += facts(it);
+    if (it.attachments.length) inner += `<div>${it.attachments.map(a => `<span class="attach">${ic("attach_file")}${esc(a)}</span>`).join(" ")}</div>`;
+  }
+  const states = [];
+  if (it.starred) states.push(`<span class="statechip">${ic("star")}Starred</span>`);
+  if (it.reaction) states.push(`<span class="statechip">You reacted ${it.reaction}</span>`);
+  if (it.calendar) states.push(`<span class="statechip">${ic("event")}In your calendar</span>`);
+  return `<div class="content">${inner}${states.length ? `<div class="statechips">${states.join("")}</div>` : ""}</div>`;
+}
+const facts = it => it.facts.length ? `<dl class="facts">${it.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
+
+function pendingBox(it, pid, where) {
+  const sp = A[pid]; if (!sp || !sp.input) return "";
+  const inp = sp.input;
+  if (inp.kind === "text") return `<div class="pending"><div class="ptitle">${esc(sp.label)} to ${esc(it.sender)}</div>
+      <div class="sugs">${draftButtons(it)}${(S.drafts[it.id]?.list || inp.sugs.slice(0, 3)).map(s => `<button class="sug" data-act="send" data-id="${it.id}" data-action="${pid}" data-val="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+      <form class="reply" data-form="${where}" data-id="${it.id}" data-action="${pid}"><input id="replyInput-${where}" autocomplete="off" placeholder="${esc(inp.hint)}" aria-label="${esc(inp.hint)}"><button class="send" type="submit" aria-label="Send">${ic("send")}</button></form></div>`;
+  if (inp.kind === "choice") return `<div class="pending"><div class="ptitle">${esc(sp.label)}…</div><div class="sugs" style="margin:0">${inp.options.map(o => `<button class="sug" data-act="send" data-id="${it.id}" data-action="${pid}" data-val="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`;
+  if (inp.kind === "emoji") return `<div class="pending"><div class="ptitle">React to ${esc(it.sender)}'s message</div><div class="emojis">${["👍", "❤️", "😂", "🎉", "😮", "🙏"].map(e => `<button data-act="send" data-id="${it.id}" data-action="${pid}" data-val="${e}" aria-label="React ${e}">${e}</button>`).join("")}</div></div>`;
+  return "";
+}
+function peekPanel(it, ctx) {
+  const c = CAT[it.category];
+  const ents = settings.chips ? detect(fullText(it)) : [];
+  let chips = "";
+  if (ents.length) {
+    chips = `<div class="found">${ic("auto_awesome")}Found in this message</div><div class="chips">${ents.map((e, i) => `<button class="chip ${ctx.chip === i ? "on" : ""}" data-act="chip" data-id="${it.id}" data-i="${i}">${ic(ENT_ICON[e.type])}<span class="tx">${esc(e.text)}</span></button>`).join("")}</div>`;
+    if (ctx.chip != null && ents[ctx.chip]) chips += `<div class="chipopts">${chipOptions(ents[ctx.chip], it.category).map(([l, k]) => `<button class="btn ${k === "CAL_REPLY" ? "filled" : "tonal"}" data-act="chipopt" data-id="${it.id}" data-i="${ctx.chip}" data-k="${k}">${esc(l)}</button>`).join("")}</div>`;
+  }
+  let body;
+  if (ctx.preview) {
+    body = `<div class="preview-only"><button class="btn filled" data-act="open" data-id="${it.id}">${ic("open_in_new")}Open ${esc(c.app)} to act</button><p class="tiny" style="text-align:center">Preview mode: this condition only lets you look.</p></div>`;
+  } else {
+    const ids = enabled(it.category);
+    const tiles = ids.map(id => {
+      const sp = A[id];
+      const lb = (id === "STAR" || id === "STAR_MESSAGE") && it.starred ? "Unstar" : sp.label;
+      return `<button class="tile ${sp.destructive ? "danger" : ""} ${ctx.pending === id ? "sel" : ""}" data-act="action" data-id="${it.id}" data-action="${id}"><span class="ico">${ic(sp.icon)}</span><span class="lb">${esc(lb)}</span></button>`;
+    }).join("");
+    const destr = ids.map(id => A[id]).filter(s => s.destructive);
+    const note = `<div class="note">${ic("info")}<span>${destr.length ? destr.map(s => `${s.label}: ${s.effect}`).join(" · ") + " · " : ""}Undo for ${settings.undoSec} s</span></div>`;
+    body = `<div class="grid n${ids.length}">${tiles}</div>${ctx.pending ? pendingBox(it, ctx.pending, ctx.where) : ""}${note}`;
+  }
+  return `<div class="phead"><div class="nicon lg" style="--c:${c.color}">${ic(c.icon)}</div>
+      <div style="min-width:0"><div class="meta">${esc(c.app)} · ${ago(it.minutesAgo)}</div><div class="who">${esc(it.category === "CLOCK" ? it.sender : it.sender)}</div></div>
+      <button class="openapp" data-act="open" data-id="${it.id}">Open app ${ic("open_in_new")}</button></div>
+    ${contentBox(it)}${aiBox(it, ctx)}${chips}${body}`;
+}
+
+/* ================= Sheet ================= */
+function openSheet(id, opts = {}) {
+  const it = byId(id); if (!it) return;
+  if (S.trial) S.trial.peeks++;
+  S.compose = null;
+  S.sheet = { id, pending: opts.pending || null, chip: opts.chip ?? null, preview: !!opts.preview, prefill: opts.prefill || null };
+  buzz(); renderSheet(true);
+}
+function renderSheet(fresh) {
+  const L = $("#sheetLayer");
+  if (!S.sheet) { L.innerHTML = ""; return; }
+  const it = byId(S.sheet.id);
+  if (!it) { S.sheet = null; L.innerHTML = ""; return; }
+  const prevScroll = $(".sheet .scroll", L)?.scrollTop || 0;
+  L.innerHTML = `<div class="scrim" data-act="close-sheet"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Peek: ${esc(it.title)}"><div class="grab"></div><div class="scroll">${peekPanel(it, { ...S.sheet, where: "sheet" })}</div></div>`;
+  if (!fresh) { L.querySelector(".sheet").style.animation = "none"; L.querySelector(".scrim").style.animation = "none"; $(".sheet .scroll", L).scrollTop = prevScroll; }
+  focusInput("sheet");
+  if (S.sheet.prefill) { const v = S.sheet.prefill; S.sheet.prefill = null; const inp = document.getElementById("replyInput-sheet"); if (inp) inp.value = v; }
+}
+function closeSheet(instant) {
+  if (!S.sheet) return;
+  S.sheet = null;
+  const L = $("#sheetLayer");
+  if (instant) { L.innerHTML = ""; return; }
+  L.querySelector(".sheet")?.classList.add("closing"); L.querySelector(".scrim")?.classList.add("closing");
+  setTimeout(() => { if (!S.sheet) L.innerHTML = ""; }, 200);
+}
+function focusInput(where) {
+  const inp = document.getElementById("replyInput-" + where);
+  if (inp) { setTimeout(() => inp.focus({ preventScroll: true }), 60); setTimeout(() => inp.scrollIntoView({ block: "nearest", behavior: "smooth" }), 280); }
+}
+
+/* ================= Actions + Undo ================= */
+let snack = null;
+function copyText(t) { try { navigator.clipboard.writeText(t).catch(() => {}); } catch {} }
+function whoOf(it) { return ["MAIL", "MESSAGES", "SOCIAL", "WORK", "PAY", "PHONE"].includes(it.category) ? it.sender : it.title; }
+function actionPhrase(aid, val) { const sp = A[aid]; if (!sp) return ""; if (val == null || val === "") return sp.label; return sp.input && sp.input.kind === "text" ? `${sp.label}: “${val}”` : `${sp.label} · ${val}`; }
+function applyAction(it, aid, val) {
+  const sp = A[aid];
+  let msg = sp.done, detail = "";
+  if (aid === "STAR" || aid === "STAR_MESSAGE") { it.starred = !it.starred; msg = it.starred ? sp.done : "Unstarred"; }
+  if (aid === "REACT") { it.reaction = val; msg = `Reacted ${val}`; }
+  if (sp.input && sp.input.kind === "text") detail = `“${val}”`;
+  else if (val != null && aid !== "REACT") detail = val;
+  if (aid === "MUTE") msg = `Muted for ${val}`, detail = "";
+  if (aid === "SNOOZE" || aid === "SNOOZE_ALARM") msg = `Snoozed · ${val}`, detail = "";
+  if (aid === "EDIT_TIME") msg = `Alarm moved ${val}`, detail = "";
+  if (aid === "RUNNING_LATE") msg = `Told attendees: ${val}`, detail = "";
+  if (aid === "SHARE_TRIP" || aid === "SHARE_ETA") msg = `${sp.done} with ${val}`, detail = "";
+  if (aid === "REMIND_LATER" || aid === "REMIND_CALL") msg = `Reminder · ${val}`, detail = "";
+  if (aid === "RESCHEDULE") msg = `Moved to ${val}`, detail = "";
+  if (aid === "TIP") msg = `Tip of ${val} added`, detail = "";
+  if (aid === "REBOOK") msg = val === "Keep my flight" ? "Kept your flight" : `Rebooked on ${val}`, detail = "";
+  if (aid === "COPY_CODE") { const c = detect(fullText(it)).find(e => e.type === "CODE"); if (c) { copyText(c.text); detail = c.text; } }
+  if (aid !== "MARK_UNREAD") it.unread = false;
+  it.lastAction = aid; it.ap = null;
+  if (sp.resolves) { it.state = "HANDLED"; it.outcome = msg + (detail ? ` ${detail}` : ""); }
+  return { msg, detail };
+}
+function runAction(id, aid, val, opts = {}) {
+  const it = byId(id), sp = A[aid]; if (!it || !sp) return;
+  if (sp.input && val == null) { // needs input first
+    if (S.screen === "triage" && !opts.bg) { S.triage.pending = aid; render(); }
+    else if (S.screen === "app" && !opts.bg) { S.app.pending = aid; render(); }
+    else if (S.sheet && S.sheet.id === id) { S.sheet.pending = S.sheet.pending === aid ? null : aid; S.sheet.chip = null; renderSheet(); }
+    else openSheet(id, { pending: aid });
+    return;
+  }
+  const snap = clone(it);
+  const inputTap = sp.input ? 1 : 0, baseline = 3 + inputTap;
+  let actual;
+  if (opts.by === "Autopilot") actual = opts.approved ? 1 : 0;
+  else if (S.screen === "app" && !opts.bg) actual = baseline;
+  else if (S.screen === "triage" && !opts.bg) actual = 1 + inputTap;
+  else if (S.sheet && S.sheet.id === id) actual = 2 + inputTap;
+  else actual = 1 + inputTap;
+  const rec = S.trial ? null : { saved: Math.max(0, baseline - actual), avoided: actual === baseline ? 0 : 1, n: 1 };
+  if (rec) { S.stats.saved += rec.saved; S.stats.avoided += rec.avoided; S.stats.actions++; }
+  const { msg, detail } = applyAction(it, aid, val);
+  if (S.trial) S.trial.actions++;
+  if (S.app && S.app.id === id) S.app.acted = true;
+  buzz(18);
+  const who = whoOf(it);
+  const undo = makeUndo(id, snap, rec);
+  if (opts.log) opts.log.undo = undo;
+  showSnack((opts.by ? opts.by + " · " : "") + msg, detail ? `${who} · ${detail}` : who, undo);
+  if (opts.bg) {
+    if (S.sheet && S.sheet.id === id) { if (sp.resolves) closeSheet(); else renderSheet(); }
+    if (S.screen === "triage" && curTriage() == null) S.triage.enter = "x";
+    render(); return undo;
+  }
+
+  if (S.screen === "triage") {
+    S.triage.pending = null;
+    S.triage.history.push({ type: "act", undo });
+    if (sp.resolves) { S.triage.handled++; deckNext("r"); } else render();
+    return undo;
+  }
+  if (S.screen === "app") {
+    S.app.pending = null;
+    if (sp.resolves) { setTimeout(() => { if (S.screen === "app") back(); }, 450); }
+    render(); return undo;
+  }
+  if (S.sheet && S.sheet.id === id) { if (sp.resolves) closeSheet(); else { S.sheet.pending = null; renderSheet(); } }
+  render();
+  return undo;
+}
+function makeUndo(id, snap, rec) {
+  let used = false;
+  const fn = () => {
+    if (used) return; used = true;
+    if (rec) { S.stats.saved -= rec.saved; S.stats.avoided -= rec.avoided; S.stats.actions -= rec.n; }
+    const i = S.items.findIndex(x => x.id === id); if (i < 0) return;
+    S.items[i] = snap;
+    if (S.trial) S.trial.undos++;
+    if (S.triage) {
+      const q = S.triage.queue.indexOf(id);
+      if (q >= 0 && q < S.triage.idx) { S.triage.idx = q; S.triage.handled = Math.max(0, S.triage.handled - 1); S.triage.enter = "l"; }
+      const h = S.triage.history.findIndex(x => x.undo === fn); if (h >= 0) S.triage.history.splice(h, 1);
+    }
+    hideSnack(); toast("Undone", null);
+    render(); if (S.sheet) renderSheet();
+  };
+  return fn;
+}
+function showSnack(text, sub, undo, secs = settings.undoSec) {
+  hideSnack();
+  const L = $("#snackLayer");
+  const el = document.createElement("div");
+  el.className = "snack"; el.setAttribute("role", "status");
+  el.innerHTML = `${ic("check_circle", "ok")}<div class="tx">${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ""}</div>${undo ? `<button class="u" data-act="undo">UNDO</button>` : ""}<i class="bar" style="animation-duration:${secs}s"></i>`;
+  L.appendChild(el);
+  snack = { el, undo, t: setTimeout(hideSnack, secs * 1000) };
+}
+function hideSnack() { if (!snack) return; clearTimeout(snack.t); snack.el.remove(); snack = null; }
+function toast(text, sub) { showSnack(text, sub, null, 2.4); }
+
+/* ================= Chips ================= */
+function runChip(id, i, kind) {
+  const it = byId(id); const e = detect(fullText(it))[i]; if (!e) return;
+  if (kind === "CAL") {
+    const snap = clone(it); it.calendar = true;
+    showSnack("Added to calendar", `${it.title} · ${e.text}`, makeUndo(id, snap));
+    if (S.sheet) { S.sheet.chip = null; renderSheet(); } else render();
+  } else if (kind === "CAL_REPLY") {
+    runAction(id, "REPLY", "Works for me");
+    it.calendar = true;
+    if (snack) snack.el.querySelector(".tx").innerHTML = `Added to calendar + replied<small>${esc(it.sender)} · “Works for me” · ${esc(e.text)}</small>`;
+  } else if (kind === "COPY") {
+    try { navigator.clipboard.writeText(e.text).catch(() => {}); } catch {}
+    toast("Copied", e.text);
+  } else if (kind === "MAPS") toast("Opening Maps", e.text);
+  else if (kind === "LINK") toast("Opening link", e.text);
+  else if (kind === "CALL") toast("Calling", e.text);
+}
+
+/* ================= Gestures ================= */
+function onTap(id) {
+  const mode = S.trial ? "app" : settings.tap;
+  if (mode === "peek") openSheet(id); else openApp(id);
+}
+function onLongPress(id, x, y) {
+  buzz(20);
+  const c = cond();
+  if (c === "A") return;
+  if (c === "B") return openSheet(id, { preview: true });
+  if (c === "C" || c === "D") return openSheet(id);
+  if (settings.longPress === "top") {
+    const it = byId(id); const top = enabled(it.category)[0];
+    return runAction(id, top);
+  }
+  if (settings.longPress === "radial") return openRadial(id, x, y);
+  openSheet(id);
+}
+function openApp(id) {
+  closeSheet(true); closeRadial();
+  if (S.trial) S.trial.appOpens++;
+  S.app = { id, pending: null, acted: false };
+  if (S.screen !== "app") S.stack.push(S.screen);
+  S.screen = "app"; buzz(8);
+  const it = byId(id); if (it) it.unread = false;
+  render(true);
+}
+function leaveApp() {
+  if (S.trial && S.app && !S.app.acted) S.trial.accidental++;
+  S.app = null;
+}
+
+/* pointer handling for notifications */
+let lp = null;
+function scale() { const r = screenEl.getBoundingClientRect(); return r.width / screenEl.offsetWidth || 1; }
+function local(e) { const r = screenEl.getBoundingClientRect(), k = scale(); return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; }
+screenEl.addEventListener("pointerdown", e => {
+  if (S.trial) S.trial.taps++;
+  const n = e.target.closest(".notif");
+  if (!n || e.target.closest("[data-act]") || e.button > 0) return;
+  const p = local(e);
+  lp = { id: n.dataset.id, x0: e.clientX, y0: e.clientY, p, el: n, fired: false, moved: false };
+  n.classList.add("pressing");
+  lp.timer = setTimeout(() => { if (!lp) return; lp.fired = true; n.classList.remove("pressing"); onLongPress(lp.id, lp.p.x, lp.p.y); }, 450);
+});
+window.addEventListener("pointermove", e => {
+  if (lp && !lp.fired && Math.hypot(e.clientX - lp.x0, e.clientY - lp.y0) > 10) { lp.moved = true; clearTimeout(lp.timer); lp.el.classList.remove("pressing"); }
+  if (S.radial) hoverRadial(local(e));
+  if (drag) dragMove(e);
+});
+window.addEventListener("pointerup", e => {
+  if (drag) dragEnd(e);
+  if (!lp) return;
+  clearTimeout(lp.timer); lp.el.classList.remove("pressing");
+  const l = lp; lp = null;
+  if (!l.fired && !l.moved) onTap(l.id);
+  else if (l.fired && S.radial) releaseRadial();
+});
+window.addEventListener("pointercancel", () => { if (lp) { clearTimeout(lp.timer); lp.el.classList.remove("pressing"); lp = null; } if (drag) dragEnd(null); });
+document.addEventListener("touchmove", e => { if (S.radial || (lp && lp.fired) || (drag && drag.horizontal)) e.preventDefault(); }, { passive: false });
+screenEl.addEventListener("contextmenu", e => {
+  const n = e.target.closest(".notif");
+  e.preventDefault();
+  if (!n || e.pointerType === "touch") return;
+  if (lp && lp.fired) return;
+  if (e.button === 2 || e.which === 3) { const p = local(e); onLongPress(n.dataset.id, p.x, p.y); }
+});
+
+/* ================= Radial ================= */
+function openRadial(id, x, y) {
+  const it = byId(id), w = screenEl.offsetWidth, h = screenEl.offsetHeight;
+  const cx = Math.min(Math.max(x, 112), w - 112), cy = Math.min(Math.max(y, 150), h - 170);
+  const ids = enabled(it.category);
+  S.radial = { id, cx, cy, ids, hot: -1 };
+  if (S.trial) S.trial.peeks++;
+  const R = 100, c = CAT[it.category];
+  $("#radialLayer").innerHTML = `<div class="radial" data-act="close-radial">
+    <div class="rcenter" style="left:${cx}px;top:${cy}px"><div class="nicon" style="--c:${c.color};margin:0">${ic(c.icon)}</div></div>
+    ${ids.map((aid, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / ids.length; const sp = A[aid];
+      return `<button class="ritem ${sp.destructive ? "danger" : ""}" style="left:${cx + R * Math.cos(a)}px;top:${cy + R * Math.sin(a)}px;animation-delay:${i * 18}ms" data-act="radial-pick" data-i="${i}">${ic(sp.icon)}<span class="rl">${esc(sp.label)}</span></button>`; }).join("")}
+    <div class="rhint" id="rhint">Drag toward an action, then release</div></div>`;
+}
+function hoverRadial(p) {
+  const r = S.radial; const dx = p.x - r.cx, dy = p.y - r.cy;
+  let hot = -1;
+  if (Math.hypot(dx, dy) > 38) { const step = 2 * Math.PI / r.ids.length; let a = Math.atan2(dy, dx) + Math.PI / 2; if (a < 0) a += 2 * Math.PI; hot = Math.round(a / step) % r.ids.length; }
+  if (hot === r.hot) return;
+  r.hot = hot;
+  document.querySelectorAll(".ritem").forEach((b, i) => b.classList.toggle("hot", i === hot));
+  $("#rhint").textContent = hot >= 0 ? `Release to ${A[r.ids[hot]].label.toLowerCase()}` : "Drag toward an action, then release";
+  if (hot >= 0) buzz(6);
+}
+function releaseRadial() { const r = S.radial; if (r && r.hot >= 0) pickRadial(r.hot); else if (r) $("#rhint").textContent = "Tap an action, or tap outside to cancel"; }
+function pickRadial(i) { const r = S.radial; closeRadial(); runAction(r.id, r.ids[i]); }
+function closeRadial() { S.radial = null; $("#radialLayer").innerHTML = ""; }
+
+/* ================= Triage deck ================= */
+function startTriage() {
+  const queue = S.items.filter(i => i.state === "ACTIVE").map(i => i.id);
+  S.triage = { queue, idx: 0, start: Date.now(), handled: 0, skipped: 0, history: [], pending: null, enter: "n" };
+  if (S.trial) S.trial.peeks += 0;
+  go("triage");
+}
+function curTriage() { const t = S.triage; while (t && t.idx < t.queue.length && byId(t.queue[t.idx])?.state !== "ACTIVE") t.idx++; return t && t.queue[t.idx] ? byId(t.queue[t.idx]) : null; }
+function renderTriage() {
+  const t = S.triage, it = curTriage(), total = t.queue.length;
+  const pos = Math.min(t.idx + 1, total);
+  const head = `${S.trial ? studyBar() : ""}<div class="dtop"><button class="icon-btn" data-act="triage-close" aria-label="Close deck">${ic("close")}</button>
+    <div><b>Triage Deck</b><small>${it ? `${pos} of ${total}` : "Done"}</small></div>
+    <button class="icon-btn" data-act="triage-undo" aria-label="Undo" ${t.history.length ? "" : "disabled"}>${ic("undo")}</button></div>
+    <div class="prog"><i style="width:${total ? (Math.min(t.idx, total) / total) * 100 : 100}%"></i></div>`;
+  if (!it) {
+    const secs = Math.round((Date.now() - t.start) / 1000);
+    return `${head}<div class="scroll"><div class="summary">${ic("task_alt", "big")}<h3>Deck cleared</h3><p>You went through ${total} notification${total === 1 ? "" : "s"} without opening a single app.</p>
+      <div class="stats"><div><b>${t.handled}</b><small>handled</small></div><div><b>${t.skipped}</b><small>skipped</small></div><div><b>${fmtTime(secs)}</b><small>total time</small></div></div>
+      ${S.trial ? "" : `<button class="btn filled" data-act="triage-close" style="width:100%">Back to notifications</button>`}</div></div>`;
+  }
+  const next = t.queue.slice(t.idx + 1).map(byId).find(x => x && x.state === "ACTIVE");
+  const top = A[enabled(it.category)[0]];
+  const enter = t.enter; t.enter = "n";
+  return `${head}<div class="deck" id="deck">
+      ${next ? `<div class="dcard behind" aria-hidden="true"><div class="scroll">${peekPanel(next, { where: "behind" })}</div></div>` : ""}
+      <div class="dcard ${enter !== "x" ? "enter" : ""}" id="dcard" data-id="${it.id}"><span class="stamp r">${esc(top.label)}</span><span class="stamp l">Skip</span><div class="scroll">${peekPanel(it, { where: "deck", pending: t.pending })}</div></div>
+    </div>
+    <div class="dbottom"><button class="btn outline" data-act="skip">${ic("arrow_back")}Skip</button><button class="btn green" data-act="action" data-id="${it.id}" data-action="${top.id}">${esc(top.label)}${ic("arrow_forward")}</button></div>
+    <div class="dhint">${ic("swipe")}Swipe right: ${esc(top.label.toLowerCase())} · left: skip · or tap any action</div>`;
+}
+function deckNext(dir) {
+  const card = $("#dcard");
+  if (card) {
+    card.style.transition = "transform .22s ease, opacity .22s"; card.style.transform = `translateX(${dir === "r" ? 460 : -460}px) rotate(${dir === "r" ? 16 : -16}deg)`; card.style.opacity = "0";
+    setTimeout(() => { S.triage.idx++; render(); }, 200);
+  } else { S.triage.idx++; render(); }
+}
+function skip() { if (!curTriage()) return; S.triage.skipped++; S.triage.history.push({ type: "skip" }); S.triage.pending = null; buzz(8); deckNext("l"); }
+function triageUndo() {
+  const h = S.triage.history.pop(); if (!h) return;
+  if (h.type === "skip") { S.triage.idx = Math.max(0, S.triage.idx - 1); S.triage.skipped--; S.triage.enter = "l"; render(); if (S.trial) S.trial.undos++; }
+  else { S.triage.history.push(h); h.undo(); }
+}
+let drag = null;
+screenEl.addEventListener("pointerdown", e => {
+  const card = e.target.closest("#dcard");
+  if (!card || e.target.closest("button, input, form, .chipopts") || e.button > 0) return;
+  drag = { card, x0: e.clientX, y0: e.clientY, dx: 0, horizontal: false, k: scale() };
+});
+function dragMove(e) {
+  const dx = (e.clientX - drag.x0) / drag.k, dy = (e.clientY - drag.y0) / drag.k;
+  if (!drag.horizontal) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } if (Math.abs(dx) > 8) drag.horizontal = true; else return; }
+  drag.dx = dx;
+  drag.card.style.transition = "none";
+  drag.card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`;
+  drag.card.querySelector(".stamp.r").style.opacity = Math.max(0, Math.min(1, dx / 100));
+  drag.card.querySelector(".stamp.l").style.opacity = Math.max(0, Math.min(1, -dx / 100));
+}
+function dragEnd() {
+  const d = drag; drag = null; if (!d || !d.horizontal) return;
+  if (d.dx > 110) { const it = curTriage(); const top = enabled(it.category)[0]; if (A[top].input) { snapBack(d.card); runAction(it.id, top); } else runAction(it.id, top); }
+  else if (d.dx < -110) skip();
+  else snapBack(d.card);
+}
+function snapBack(card) { card.style.transition = "transform .25s cubic-bezier(.2,.8,.2,1)"; card.style.transform = ""; card.querySelectorAll(".stamp").forEach(s => s.style.opacity = 0); }
+
+/* ================= In-app screens ================= */
+function renderApp() {
+  const it = byId(S.app.id), c = CAT[it.category];
+  const all = DEFAULTS[it.category];
+  const replyId = all.find(id => A[id].input && A[id].input.kind === "text") || null;
+  const handled = it.state === "HANDLED";
+  const btns = all.filter(id => id !== replyId).map(id => { const sp = A[id]; const lb = (id === "STAR" || id === "STAR_MESSAGE") && it.starred ? "Unstar" : sp.label;
+    return `<button class="btn ${sp.destructive ? "danger" : ""}" data-act="action" data-id="${it.id}" data-action="${id}" ${handled ? "disabled" : ""}>${ic(sp.icon)}${esc(lb)}</button>`; }).join("");
+  const pend = S.app.pending && A[S.app.pending].input && A[S.app.pending].input.kind !== "text" ? pendingBox(it, S.app.pending, "app") : "";
+  const top3 = all.filter(id => id !== replyId && !A[id].input).slice(0, 4);
+  const bar = `<div class="abar" style="--c:${c.color}"><button class="icon-btn" data-act="back" aria-label="Back">${ic("arrow_back")}</button><span class="t">${esc(it.category === "MESSAGES" ? it.sender : it.category === "WORK" ? it.title : c.app)}</span>
+    ${it.category === "MAIL" ? top3.map(id => `<button class="icon-btn" data-act="action" data-id="${it.id}" data-action="${id}" aria-label="${A[id].label}" ${handled ? "disabled" : ""}>${ic(A[id].icon)}</button>`).join("") : ""}</div>`;
+  let body = "";
+  const initials = it.sender.split(" ").map(w => w[0]).join("").slice(0, 2);
+  if (it.category === "MESSAGES" || it.category === "WORK") {
+    body = `<div class="chatlog">${it.thread.map(l => `<div class="bubble ${l.mine ? "mine" : ""}">${esc(l.text)}</div>`).join("")}${it.reaction ? `<div class="tiny" style="align-self:flex-start">You reacted ${it.reaction}</div>` : ""}</div>
+      <div class="abody" style="padding-top:0"><div class="sect">Chat actions</div><div class="abtns">${btns}</div>${pend}</div>`;
+  } else if (it.category === "CLOCK") {
+    const [lbl, time] = it.body.split(" · ");
+    body = `<div class="bigtime"><div class="lbl">${esc(it.title)}</div><div class="big">${esc(time || "")}</div><div class="lbl">${esc(lbl)}</div></div>
+      <div class="roundrow"><button class="snz" data-act="action" data-id="${it.id}" data-action="SNOOZE_ALARM" ${handled ? "disabled" : ""}>${ic("snooze")}Snooze</button><button class="dis" data-act="action" data-id="${it.id}" data-action="DISMISS" ${handled ? "disabled" : ""}>${ic("alarm_off")}Dismiss</button></div>
+      <div class="abody" style="padding-top:0">${pend}${facts(it)}<div class="sect">More</div><div class="abtns">${all.filter(x => !["SNOOZE_ALARM", "DISMISS"].includes(x)).map(id => `<button class="btn" data-act="action" data-id="${it.id}" data-action="${id}" ${handled ? "disabled" : ""}>${ic(A[id].icon)}${A[id].label}</button>`).join("")}</div></div>`;
+  } else {
+    body = `<div class="abody"><h2>${esc(it.title)}</h2>
+      <div class="from" style="--c:${c.color}"><div class="avatar">${esc(initials)}</div><div><b>${esc(it.sender)}</b><small>${it.category === "MAIL" ? "to me · " : ""}${ago(it.minutesAgo)}${it.minutesAgo ? " ago" : ""}</small></div></div>
+      <div class="body" style="white-space:pre-wrap;font-size:15.5px;line-height:1.55">${esc(it.body)}</div>${facts(it)}
+      ${it.attachments.map(a => `<span class="attach">${ic("attach_file")}${esc(a)}</span>`).join(" ")}
+      <div class="sect">${esc(c.app)} actions</div><div class="abtns">${btns}</div>${pend}</div>`;
+  }
+  const bottom = replyId && !handled ? `<div class="abottom"><form class="reply" data-form="app" data-id="${it.id}" data-action="${replyId}"><input id="replyInput-app" autocomplete="off" placeholder="${replyId === "REPLY" ? `Reply to ${esc(it.sender.split(" ")[0])}…` : esc(A[replyId].input.hint)}" aria-label="Reply"><button class="send" type="submit" aria-label="Send">${ic("send")}</button></form></div>` : "";
+  return `${S.trial ? studyBar() : ""}${bar}<div class="scroll">${handled ? `<div class="hint" style="margin:14px 16px 0;grid-template-columns:28px 1fr">${ic("check_circle")}<div><b>Done</b><p>${esc(it.outcome)}</p></div></div>` : ""}${body}</div>${bottom}`;
+}
+
+/* ================= Customize ================= */
+function renderCustomize() {
+  const lpOpt = (v, t, d) => `<button class="radio ${settings.longPress === v ? "on" : ""}" data-act="set" data-k="longPress" data-v="${v}" role="radio" aria-checked="${settings.longPress === v}"><span class="rb"></span><span><b>${t}</b><small>${d}</small></span></button>`;
+  const sw = (k, t, d) => `<div class="row"><div><b>${t}</b><small>${d}</small></div><button class="switch ${settings[k] ? "on" : ""}" data-act="toggle" data-k="${k}" role="switch" aria-checked="${settings[k]}" aria-label="${t}"></button></div>`;
+  const groups = CATS.map(c => {
+    const list = settings.actions[c]; const open = S.expand === c;
+    const rows = open ? list.map((a, i) => { const sp = A[a.id]; const onCount = list.filter(x => x.on).length; const isTop = a.on && list.filter(x => x.on)[0].id === a.id;
+      return `<div class="arow ${a.on ? "" : "off"}"><span class="num">${a.on ? list.filter(x => x.on).indexOf(a) + 1 : "–"}</span>${ic(sp.icon, "a")}<span class="nm">${esc(sp.label)}${isTop ? "<small>Top action</small>" : ""}</span>
+        <button class="icon-btn" data-act="move" data-c="${c}" data-i="${i}" data-d="-1" aria-label="Move ${sp.label} up" ${i === 0 ? "disabled" : ""}>${ic("keyboard_arrow_up")}</button>
+        <button class="icon-btn" data-act="move" data-c="${c}" data-i="${i}" data-d="1" aria-label="Move ${sp.label} down" ${i === list.length - 1 ? "disabled" : ""}>${ic("keyboard_arrow_down")}</button>
+        <button class="switch ${a.on ? "on" : ""}" data-act="act-toggle" data-c="${c}" data-i="${i}" role="switch" aria-checked="${a.on}" aria-label="Show ${sp.label}" ${a.on && onCount === 1 ? "disabled" : ""}></button></div>`; }).join("") : "";
+    return `<div class="appgrp"><button data-act="expand" data-c="${c}" aria-expanded="${open}"><span class="nicon" style="--c:${CAT[c].color};margin:0">${ic(CAT[c].icon)}</span><span style="min-width:0"><b>${CAT[c].label}</b><small>${enabled(c).map(id => A[id].label).join(" · ")}</small></span>${ic(open ? "expand_less" : "expand_more")}</button>${rows}</div>`;
+  }).join("");
+  return `<div class="tbar"><button class="icon-btn" data-act="back" aria-label="Back">${ic("arrow_back")}</button><h3>Customize</h3></div>
+  <div class="scroll"><div class="pad">
+    <div class="lbl-sec">Gestures</div>
+    <div class="panel"><h5>Tap a notification</h5><p class="sub">Keeping tap as Open app matches every other Android phone.</p>
+      <div class="seg" role="radiogroup"><button class="${settings.tap === "app" ? "on" : ""}" data-act="set" data-k="tap" data-v="app">${settings.tap === "app" ? ic("check") : ""}Open the app</button><button class="${settings.tap === "peek" ? "on" : ""}" data-act="set" data-k="tap" data-v="peek">${settings.tap === "peek" ? ic("check") : ""}Open the Peek card</button></div>
+      <h5 style="margin-top:18px">Long-press a notification</h5>
+      <div role="radiogroup">${lpOpt("peek", "Open the Peek card", "See the full item, then choose an action")}${lpOpt("top", "Run my top action", "Expert mode: one gesture, with Undo")}${lpOpt("radial", "Radial menu", "Hold, drag toward an action, release")}</div>
+      <p class="tiny">The ⋯ button always opens the Peek card, so the feature stays discoverable.</p></div>
+    <div class="panel"><h5>Undo window: ${settings.undoSec} seconds</h5>
+      <input class="slider" id="undoSlider" type="range" min="3" max="10" step="1" value="${settings.undoSec}" aria-label="Undo window in seconds">
+      ${sw("chips", "Detected-content chips", "Dates, addresses, codes and links become one-tap actions")}${sw("haptics", "Haptic feedback", "A light buzz on long-press and on each action (phones only)")}</div>
+    <div class="lbl-sec"><span>Actions per app</span><button class="btn text" style="height:32px" data-act="reset-actions">Reset</button></div>
+    <p class="tiny" style="margin:0 6px;font-size:13px">You choose which actions appear and in what order, not the app developer. The first one is your top action: it runs on swipe-right in the Triage Deck.</p>
+    ${groups}
+  </div></div>`;
+}
+
+/* ================= About ================= */
+function renderAbout() {
+  const row = (f, a, b) => `<tr><td>${f}</td><td class="${a ? "yes" : "no"}">${ic(a ? "check_circle" : "remove")}</td><td class="yes">${ic("check_circle")}</td></tr>`;
+  return `<div class="tbar"><button class="icon-btn" data-act="back" aria-label="Back">${ic("arrow_back")}</button><h3>How it works</h3></div>
+  <div class="scroll"><div class="pad">
+    <div class="panel"><h5>Gestures</h5>
+      <div class="gest">${ic("touch_app")}<div><b>Tap</b><small>Opens the app, exactly like today. Nothing to relearn.</small></div></div>
+      <div class="gest">${ic("back_hand")}<div><b>Long-press or ⋯</b><small>Opens the Peek card: the full item plus your actions for that app.</small></div></div>
+      <div class="gest">${ic("style")}<div><b>Peek all</b><small>The Triage Deck. Swipe right for your top action, left to skip.</small></div></div>
+      <div class="gest">${ic("undo")}<div><b>Undo</b><small>Every action can be undone for ${settings.undoSec} seconds.</small></div></div></div>
+    <div class="panel"><h5>Compared with stock quick actions</h5><p class="sub">Android notification actions and WhatsApp's Reply / Mark read.</p>
+      <table class="cmp"><thead><tr><th>What you can do</th><th>Stock</th><th>Peek n Act</th></tr></thead><tbody>
+      ${row("Act without opening the app", true)}${row("Read the full email or whole chat first", false)}${row("Choose and order actions per app", false)}${row("More than 3 actions per notification", false)}${row("Rules that act for you, by day or content", false)}${row("Undo any action", false)}${row("Act on every notification in one pass", false)}${row("One-tap actions on dates, codes, addresses", false)}
+      </tbody></table></div>
+    <div class="panel"><h5>How “taps saved” is counted</h5><p class="sub" style="margin:0">Doing an action in the app takes about 3 taps: open the notification, tap the action, leave the app (plus one to pick an option). Peek n Act takes 2 from the Peek card, 1 from an AI suggestion or the deck, and 0 when Autopilot acts on its own. The difference is shown at the top of the list. Undo takes it back off.</p></div>
+    <div class="panel"><h5>Why the full item matters</h5><p class="sub" style="margin:0">A preview of “lol ok” hides that Sam asked for the slides two messages earlier. A newsletter can hide a Friday deadline. The study's trap items measure exactly this: decisions made on a two-line preview go wrong.</p></div>
+    <p class="tiny" style="text-align:center">Peek n Act · HCI course prototype · web build of the Android app</p>
+  </div></div>`;
+}
+
+/* ================= Study ================= */
+function fmtTime(s) { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+function renderStudy() {
+  const st = S.study;
+  let main = "";
+  if (S.pendingConfidence) {
+    const r = S.pendingConfidence;
+    main = `<div class="panel"><h5>Task complete</h5><p class="sub">${r.condition} · ${esc(CONDS[r.condition].title)}</p>
+      <b style="font-weight:500">How confident are you that you handled every notification correctly?</b>
+      <div class="rate">${[1, 2, 3, 4, 5].map(n => `<button data-act="confidence" data-v="${n}">${n}</button>`).join("")}</div>
+      <div style="display:flex;justify-content:space-between" class="tiny"><span>Not at all</span><span>Completely</span></div>
+      <p class="tiny" style="margin-top:12px">(For the facilitator: ${fmtTime(r.duration_ms / 1000)}, ${r.app_opens} app opens, ${r.correct}/${r.total} correct, traps ${r.traps_correct}/${r.traps_total}.)</p></div>`;
+  } else if (!st) {
+    const p = S.participant || 1;
+    main = `<div class="panel"><h5>Run the within-subject study</h5><p class="sub">Each participant does the same kind of task in all four conditions. The app counterbalances the order, swaps in an equivalent set of 10 notifications each time, and logs every measure.</p>
+      <div class="row" style="padding-top:4px"><b style="font-weight:500">Participant</b><div class="stepper"><button class="icon-btn" data-act="pstep" data-d="-1" aria-label="Previous participant">${ic("remove")}</button><b>${p}</b><button class="icon-btn" data-act="pstep" data-d="1" aria-label="Next participant">${ic("add")}</button></div></div>
+      <p class="tiny">Order: ${latin(p).map(c => `${c} ${CONDS[c].title}`).join(" → ")}</p>
+      <button class="btn filled" style="width:100%;height:50px;margin-top:14px" data-act="session-start">Start session</button>
+      <div style="border-top:1px solid var(--outline-v);margin:16px 0 6px"></div>
+      ${Object.values(CONDS).map(c => `<p style="margin:8px 0 0"><b style="font-weight:500;font-size:14px">${c.code} · ${c.title}</b><br><span class="tiny">${c.desc}</span></p>`).join("")}</div>`;
+  } else if (st.finished.length === 4 && !prefs[st.participant]) {
+    main = `<div class="panel"><h5>Last question</h5><p class="sub">Which way of handling notifications would you want on your own phone?</p>
+      ${Object.values(CONDS).map(c => `<button class="cond" data-act="pref" data-v="${c.code}"><span class="c">${c.code}</span><span><b>${c.title}</b><small>${c.desc}</small></span><span></span></button>`).join("")}</div>`;
+  } else {
+    const done = st.finished.length === 4;
+    const nextPos = [0, 1, 2, 3].find(i => !st.finished.includes(i));
+    main = `<div class="panel"><h5>Participant ${st.participant}</h5><p class="sub">Order from a balanced Latin square. Each task uses a different but equivalent set of 10 notifications.</p>
+      ${st.order.map((c, i) => `<div class="cond ${i === nextPos ? "next" : ""}"><span class="c">${c}</span><span><b>Task ${i + 1}: ${CONDS[c].title}</b><small>${CONDS[c].desc}</small></span>${st.finished.includes(i) ? ic("check_circle", "ok") : "<span></span>"}</div>`).join("")}
+      ${done ? `<p style="color:var(--positive);font-weight:500;margin:12px 4px">Session complete. Thank the participant!</p>` : `<button class="btn filled" style="width:100%;height:50px;margin-top:12px" data-act="brief">${ic("play_arrow")}Start task ${nextPos + 1}: ${CONDS[st.order[nextPos]].title}</button>`}
+      <div style="display:flex;justify-content:flex-end"><button class="btn text" data-act="session-end">${done ? "Next participant" : "End session"}</button></div></div>`;
+  }
+  let res = "";
+  if (results.length) {
+    const rows = ["A", "B", "C", "D"].map(c => {
+      const rs = results.filter(r => r.condition === c); if (!rs.length) return `<tr><td>${c} ${CONDS[c].title}</td><td colspan="7" style="text-align:left;color:var(--onv)">no trials yet</td></tr>`;
+      const avg = f => rs.reduce((s, r) => s + f(r), 0) / rs.length;
+      return `<tr><td>${c} ${CONDS[c].title}</td><td>${rs.length}</td><td>${avg(r => r.duration_ms / 1000).toFixed(1)}</td><td>${avg(r => r.taps / r.total).toFixed(1)}</td><td>${avg(r => r.app_opens).toFixed(1)}</td><td>${avg(r => r.accidental_opens).toFixed(1)}</td><td>${Math.round(avg(r => r.correct / r.total) * 100)}%</td><td>${Math.round(avg(r => r.traps_total ? r.traps_correct / r.traps_total : 0) * 100)}%</td><td>${(avg(r => r.confidence || 0)).toFixed(1)}</td></tr>`;
+    }).join("");
+    const pc = Object.values(prefs).reduce((m, v) => (m[v] = (m[v] || 0) + 1, m), {});
+    res = `<div class="lbl-sec"><span>Results by condition (${new Set(results.map(r => r.participant)).size} participants)</span><button class="btn text" style="height:32px" data-act="csv">${ic("content_copy")}Copy CSV</button></div>
+      <div class="panel" style="padding:10px 12px"><div class="tablewrap"><table class="rtable"><thead><tr><th>Condition</th><th>n</th><th>Time s</th><th>Taps/item</th><th>Opens</th><th>Accid.</th><th>Correct</th><th>Traps</th><th>Conf.</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${Object.keys(pc).length ? `<p class="tiny">Preferred: ${Object.entries(pc).map(([k, v]) => `${k} ${CONDS[k].title} × ${v}`).join(" · ")}</p>` : ""}</div>
+      ${S.confirmClear ? `<div class="panel"><b style="font-weight:500">Delete all study data?</b><p class="sub">This removes every saved trial from this browser. Copy the CSV first if you need it.</p><div style="display:flex;justify-content:flex-end;gap:4px"><button class="btn text" data-act="clear-cancel">Cancel</button><button class="btn danger-text" data-act="clear-yes">Delete</button></div></div>` : `<button class="btn danger-text" style="align-self:flex-start" data-act="clear">Delete all study data</button>`}`;
+  }
+  return `<div class="tbar"><button class="icon-btn" data-act="back" aria-label="Back" ${S.pendingConfidence ? "disabled" : ""}>${ic("arrow_back")}</button><h3>Study mode</h3></div>
+    <div class="scroll"><div class="pad">${main}${res}
+    <p class="tiny" style="margin:4px 6px">Measures from the proposal: completion time, taps per notification, app switches, accidental openings (opened an app and left without acting), decision accuracy with trap items, undos, confidence and preference. Data stays in this browser.</p></div></div>`;
+}
+function showBrief() {
+  const st = S.study, pos = [0, 1, 2, 3].find(i => !st.finished.includes(i)), c = CONDS[st.order[pos]];
+  $("#dialogLayer").innerHTML = `<div class="dialog-wrap"><div class="dialog" role="dialog" aria-modal="true"><h4>Task ${pos + 1}: ${c.title}</h4>
+    <p style="margin:0;font-weight:500;font-size:14px">${c.desc}</p><p style="margin:10px 0 0;font-size:14px">Handle every notification. Rules:</p>
+    <ol>${RULES.map(r => `<li>${esc(r)}</li>`).join("")}</ol><p class="tiny">Tap “I'm done” at the top when finished. Timing starts when you press Start.</p>
+    <div class="acts"><button class="btn text" data-act="dialog-close">Cancel</button><button class="btn filled" data-act="trial-start" data-pos="${pos}">Start</button></div></div></div>`;
+}
+let clockTimer = null;
+function startTrial(pos) {
+  $("#dialogLayer").innerHTML = "";
+  const st = S.study, c = st.order[pos];
+  S.savedDemo = S.items;
+  S.items = taskSet(pos);
+  S.trial = { participant: st.participant, pos, cond: c, start: Date.now(), taps: 0, appOpens: 0, accidental: 0, peeks: 0, actions: 0, undos: 0 };
+  S.stack = []; closeSheet(true); hideSnack();
+  if (c === "D") { S.screen = "shade"; startTriage(); S.stack = []; } else { S.screen = "shade"; render(true); }
+  clockTimer = setInterval(() => { const el = $("#trialClock"); if (el && S.trial) el.textContent = fmtTime((Date.now() - S.trial.start) / 1000); }, 500);
+}
+function finishTrial() {
+  const t = S.trial; if (!t) return;
+  if (S.screen === "app") leaveApp();
+  clearInterval(clockTimer); hideSnack(); closeSheet(true); closeRadial();
+  const ok = it => it.expected.includes("STAR") ? it.starred && (it.lastAction === "STAR" || it.expected.includes(it.lastAction)) : (it.lastAction && it.expected.includes(it.lastAction));
+  const items = S.items;
+  const r = { participant: t.participant, position: t.pos + 1, condition: t.cond, condition_name: CONDS[t.cond].title, task_set: t.pos + 1,
+    duration_ms: Date.now() - t.start, taps: t.taps, app_opens: t.appOpens, accidental_opens: t.accidental, peeks: t.peeks, actions: t.actions, undos: t.undos,
+    correct: items.filter(ok).length, total: items.length, traps_correct: items.filter(i => i.trap && ok(i)).length, traps_total: items.filter(i => i.trap).length, confidence: null };
+  results.push(r); store.set("results", results);
+  S.pendingConfidence = r; S.study.finished.push(t.pos);
+  S.trial = null; S.triage = null; S.items = S.savedDemo || demoItems(); S.app = null;
+  S.stack = ["shade"]; S.screen = "study"; render(true);
+}
+const CSV_COLS = ["participant", "position", "condition", "condition_name", "task_set", "duration_ms", "taps", "app_opens", "accidental_opens", "peeks", "actions", "undos", "correct", "total", "traps_correct", "traps_total", "confidence"];
+
+/* ================= AI: engines ================= */
+function freshAI() { return { items: {}, summary: null, engine: null, at: "", loading: false, error: null, sort: false, answer: null, q: "" }; }
+function fmtClock(d) { return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")} ${d.getHours() < 12 ? "AM" : "PM"}`; }
+const DEFAULT_RULES = [
+  { text: "When someone asks to meet today, reply that I'm busy and suggest tomorrow instead.", on: true, mode: "ask" },
+  { text: "Archive promotions and newsletters, unless they mention a deadline.", on: true, mode: "auto" },
+  { text: "When a one-time code arrives, copy it and clear the notification.", on: false, mode: "auto" },
+  { text: "When a delivery is about to arrive, tell the driver to leave it at the door.", on: false, mode: "ask" },
+  { text: "Tuesdays are my no-meeting day: move any meeting invite to Wednesday at the same time.", on: true, mode: "ask", days: [2] },
+];
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+function today() { return AI.simDay != null ? AI.simDay : new Date().getDay(); }
+function ruleActive(r) { return r.on && (!r.days || !r.days.length || r.days.includes(today())); }
+const AI = {
+  sample: null, sampleTried: false,
+  cfg: Object.assign({ engine: "auto", key: "", model: "gemini-3.5-flash-lite" }, store.get("ai", {})),
+  rules: store.get("rules", null) || DEFAULT_RULES.map(r => ({ ...r })),
+  autopilot: store.get("autopilot", true),
+  simDay: null,
+  log: [],
+};
+const saveAI = () => { store.set("ai", AI.cfg); store.set("rules", AI.rules); store.set("autopilot", AI.autopilot); };
+(async () => {
+  try { if (window.claude && typeof window.claude.use === "function") AI.sample = await window.claude.use("sample"); } catch {}
+  AI.sampleTried = true;
+  if (["shade", "ai"].includes(S.screen) && !document.activeElement?.matches?.("input, textarea")) render();
+})();
+function preferredEngine() { const o = engineOrder(); return o[0] || "local"; }
+function engineOrder() {
+  const c = AI.cfg; if (c.engine === "local") return [];
+  const g = c.key ? ["gemini"] : [], cl = AI.sample ? ["claude"] : [];
+  if (c.engine === "gemini") return g; if (c.engine === "claude") return cl;
+  return [...g, ...cl];
+}
+function engineLabel(e) { return e === "gemini" ? `Gemini · ${AI.cfg.model}` : e === "claude" ? "Claude" : "On-device"; }
+async function callGemini(prompt, json) {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI.cfg.model)}:generateContent`, {
+    method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": AI.cfg.key },
+    body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, ...(json ? { responseMimeType: "application/json" } : {}) } }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw { code: "gemini_http", message: (data && data.error && data.error.message) || `HTTP ${res.status}` };
+  const text = ((data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || []).map(p => p.text || "").join("");
+  if (!text) throw { code: "gemini_http", message: "Gemini returned an empty answer" };
+  return text;
+}
+function parseJSON(t) {
+  try { return JSON.parse(t); } catch {}
+  const m = t.match(/```(?:json)?\s*([\s\S]*?)```/); if (m) { try { return JSON.parse(m[1]); } catch {} }
+  const a = t.search(/[[{]/), b = Math.max(t.lastIndexOf("}"), t.lastIndexOf("]"));
+  if (a >= 0 && b > a) return JSON.parse(t.slice(a, b + 1));
+  throw { code: "invalid_json", message: "Could not read the AI's answer" };
+}
+function explain(e, eng) {
+  if (eng === "gemini") return e && e.code === "gemini_http" ? `Gemini said: ${e.message}` : "Couldn't reach Gemini. Inside claude.ai this page can't call outside servers: open the HTML file in your browser to use your key, or switch the engine to Claude.";
+  const m = { not_granted: "Claude wasn't allowed for this page, so the on-device engine answered.", rate_limited: "Claude is busy or you hit a usage limit, so the on-device engine answered.", sampling_disabled: "Claude isn't available for this account.", invalid_json: "The AI's answer was garbled, so the on-device engine answered." };
+  return m[e && e.code] || "The AI didn't answer, so the on-device engine did.";
+}
+async function ai(prompt, { json = true, onText } = {}) {
+  let last = null;
+  for (const eng of engineOrder()) {
+    try {
+      if (eng === "gemini") { const t = await callGemini(prompt, json); if (onText) onText(t); return { data: json ? parseJSON(t) : t, engine: "gemini" }; }
+      if (eng === "claude" && AI.sample) {
+        if (json) return { data: await AI.sample.json(prompt, { modelTier: "quick" }), engine: "claude" };
+        const r = await AI.sample(prompt, { modelTier: "quick", cache: false, onText: onText ? ({ text }) => onText(text) : undefined });
+        return { data: r.text, engine: "claude" };
+      }
+    } catch (e) {
+      last = { e, eng };
+      if (eng === "claude" && ["not_granted", "sampling_disabled", "not_declared", "capability_disabled"].includes(e && e.code)) AI.sample = null;
+    }
+  }
+  return { data: null, engine: "local", error: last ? explain(last.e, last.eng) : null };
+}
+function itemForAI(it, withActions = true) {
+  const text = it.thread.length ? it.thread.map(l => `${l.mine ? "Me" : l.from}: ${l.text}`).join("\n") : it.body;
+  const o = { id: it.id, app: CAT[it.category].app, from: it.sender, title: it.title, text: text.slice(0, 500), minutes_ago: it.minutesAgo };
+  if (it.facts.length) o.details = it.facts.map(f => f.join(": ")).join("; ");
+  if (withActions) o.actions = enabled(it.category).map(id => { const inp = A[id].input; return id + (inp ? (inp.kind === "choice" ? ` (value: one of ${inp.options.join(" | ")})` : inp.kind === "text" ? " (value: the message text)" : " (value: one emoji)") : ""); });
+  return o;
+}
+function cleanAction(it, a, v) {
+  if (!a || !A[a] || !enabled(it.category).includes(a)) return { action: null, value: null };
+  const inp = A[a].input; let value = v == null || v === "" ? null : String(v).slice(0, 180);
+  if (!inp) value = null;
+  else if (inp.kind === "choice" && !inp.options.includes(value)) value = inp.options[0];
+  else if (inp.kind === "text" && !value) value = draftsLocal(it)[0];
+  else if (inp.kind === "emoji" && !value) value = "👍";
+  return { action: a, value };
+}
+
+/* ================= AI: on-device fallback ================= */
+function draftsLocal(it) {
+  const t = fullText(it).toLowerCase();
+  if (/\b(meet|coffee|hang out|catch up)\b/.test(t)) return ["Sounds good, see you then!", "Can't today, how about tomorrow?", "What time works for you?"];
+  if (/review|pr #/.test(t)) return ["On it, I'll review before standup.", "Can it wait until after lunch?", "Which part should I focus on?"];
+  if (/slides|notes|send me/.test(t)) return ["Sending it over now!", "I'll send it tonight.", "Which version do you need?"];
+  if (/\?/.test(t)) return ["Yes, sounds good!", "Let me check and get back to you tonight.", "Can we talk about it tomorrow?"];
+  return ["Thanks!", "Got it 👍", "Will do."];
+}
+function localInsight(it) {
+  const t = fullText(it), ents = detect(t), c = it.category, first = it.sender.split(" ")[0];
+  const theirs = it.thread.filter(l => !l.mine).map(l => l.text);
+  const q = theirs.find(x => x.includes("?")) || (it.body.includes("?") ? it.body.split("?")[0] + "?" : null);
+  const due = ents.find(e => e.type === "DATE_TIME");
+  const mk = (priority, reason, action = null, value = null) => ({ priority, reason, ...cleanAction(it, action, value) });
+  const asks = s => `Asks: “${s.length > 46 ? s.slice(0, 44).trim() + "…" : s}”`;
+  switch (c) {
+    case "MAIL":
+      if (/action needed|deadline|confirm .* by|by (mon|tue|wed|thu|fri|sat|sun)/i.test(t) && /unsubscribe|newsletter|digest|weekly|news/i.test(t)) return mk("today", `Hides a deadline${due ? ": " + due.text : ""}`, "STAR");
+      if (/unsubscribe/i.test(t)) return mk("noise", "Promotion, nothing to do", "ARCHIVE");
+      if (it.sender === MANAGER && !q) return mk("today", "From your manager", "STAR");
+      if (q || /reply|let me know|confirm/i.test(t)) return mk("today", due ? `${first} needs an answer · ${due.text}` : `${first} is waiting on a reply`, "REPLY", draftsLocal(it)[0]);
+      return mk("later", "Informational email", "ARCHIVE");
+    case "MESSAGES": case "WORK":
+      if (q) return mk(/today|tonight|before|now|asap|\d ?(am|pm)/i.test(q) ? "now" : "today", asks(q), "REPLY", draftsLocal(it)[0]);
+      if (ents.some(e => e.type === "CODE")) return mk("today", "Contains a verification code", c === "WORK" ? "MARK_DONE" : "MARK_READ");
+      if (/call me|call when/i.test(t)) return mk("today", `${first} wants a call`, "REPLY", "Will call you in a bit!");
+      return mk("later", `${first} is sharing news`, "REACT", "🎉");
+    case "CLOCK": return /gym/i.test(it.title) ? mk("now", "Gym alarm is ringing", "SNOOZE_ALARM", "10 min") : mk("now", `${it.title} is ringing`, "DISMISS");
+    case "CALENDAR": { if (/^invitation/i.test(it.title)) { const w = it.facts.find(f => f[0] === "When"); return mk("today", `Invite from ${first}${w ? " · " + w[1] : ""}`, null); } return mk("now", "Meeting starts in 10 minutes", "JOIN_CALL"); }
+    case "DELIVERY": { const eta = it.facts.find(f => f[0] === "ETA"); return mk("today", eta ? `Arrives ${eta[1]}` : "Package on the way", "LEAVE_INSTRUCTIONS", "Leave at door"); }
+    case "SOCIAL": return mk("later", `${first} commented on your post`, "LIKE");
+    case "BANK": return /was this you|unusual|fraud/i.test(t) ? mk("now", "Check this $482 charge: was it you?", null) : ents.some(e => e.type === "CODE") ? mk("today", "One-time passcode", "COPY_CODE") : mk("later", "Account update", "CLEAR");
+    case "PAY": return mk("today", `${first} is waiting on a payment`, "PAY_NOW");
+    case "RIDE": return mk("now", "Your driver is almost here", "CONTACT_DRIVER", "On my way down!");
+    case "FOOD": return mk("later", "Food is being prepared", "TRACK");
+    case "PHONE": return /\(2\)|twice/i.test(t) ? mk("now", `${it.sender} called twice`, "CALL_BACK") : mk("today", `Missed call from ${it.sender}`, "CALL_BACK");
+    case "HOME": return mk("now", "Someone is at your door", "TALK", "Leave it at the door");
+    case "SHOP": return mk("noise", "Price alert, no rush", null);
+    case "NEWS": return mk("noise", "News headline", "SAVE");
+    case "HEALTH": return mk("now", "Medication due now", "TAKEN");
+    case "TRAVEL": return mk("today", "Flight delayed and gate changed", "SHARE_ETA", "Mom");
+  }
+  return mk("later", "", null);
+}
+function localTriage(list) {
+  const items = {}; list.forEach(it => { items[it.id] = localInsight(it); });
+  const by = p => list.filter(i => items[i.id].priority === p);
+  const now = by("now"), today = by("today"), noise = by("noise"), later = list.length - now.length - today.length - noise.length;
+  const names = arr => arr.slice(0, 3).map(whoOf).join(", ") + (arr.length > 3 ? ` and ${arr.length - 3} more` : "");
+  const summary = `${now.length ? `${now.length} need you now: ${names(now)}.` : "Nothing is urgent right now."} ${today.length ? `${today.length} to handle today, ` : ""}${later} can wait, and ${noise.length} ${noise.length === 1 ? "is" : "are"} noise you can clear in one tap.`;
+  return { items, summary };
+}
+function localAutopilot(it, rules) {
+  const t = fullText(it).toLowerCase(), ents = detect(fullText(it)), en = enabled(it.category);
+  for (const r of rules) {
+    const rt = r.text.toLowerCase(), quoted = (r.text.match(/["“]([^"”]+)["”]/) || [])[1];
+    if (/meet|hang|coffee|catch up|plans/.test(rt) && /\b(meet|meet up|hang out|catch up|coffee|grab (lunch|dinner|food|a drink))\b/.test(t) && /\b(today|tonight|this (afternoon|evening)|right now)\b/.test(t)) {
+      const a = ["REPLY", "TEXT_BACK"].find(x => en.includes(x)); if (a) return { rule: r, action: a, value: quoted || "Can't make it today, could we do tomorrow instead?", why: "Asks to meet today" };
+    }
+    if (/promo|newsletter|sale|marketing/.test(rt) && it.category === "MAIL" && /unsubscribe/.test(t) && !/action needed|deadline|by (mon|tue|wed|thu|fri|sat|sun)/.test(t) && en.includes("ARCHIVE")) return { rule: r, action: "ARCHIVE", value: null, why: "Promotion with nothing to do" };
+    if (/code|otp|passcode/.test(rt) && ents.some(e => e.type === "CODE")) { const a = ["COPY_CODE", "MARK_READ"].find(x => en.includes(x)); if (a) return { rule: r, action: a, value: null, why: "Contains a one-time code" }; }
+    if (/meeting|invite|calendar|event/.test(rt) && it.category === "CALENDAR") {
+      if (/move|reschedul|another day|push|shift/.test(rt) && en.includes("RESCHEDULE")) { const opts = A.RESCHEDULE.input.options; const pick = opts.find(o => rt.includes(o.split(",")[0].toLowerCase())); return { rule: r, action: "RESCHEDULE", value: pick || opts[0], why: r.days ? `It's ${DAY_NAMES[today()]}, your rule moves meetings` : "Your rule moves meetings" }; }
+      if (/skip|decline|reject/.test(rt) && en.includes("DECLINE_EVENT")) return { rule: r, action: "DECLINE_EVENT", value: null, why: `It's ${DAY_NAMES[today()]}, your rule skips meetings` };
+    }
+    if (/deliver|driver|package|parcel/.test(rt) && it.category === "DELIVERY" && en.includes("LEAVE_INSTRUCTIONS")) return { rule: r, action: "LEAVE_INSTRUCTIONS", value: "Leave at door", why: "Delivery on the way" };
+  }
+  return null;
+}
+function localAnswer(q, list) {
+  const { items } = localTriage(list);
+  const urgent = list.filter(i => ["now", "today"].includes(items[i.id].priority));
+  return (urgent.length ? "What needs you: " + urgent.slice(0, 6).map(i => `${whoOf(i)} (${items[i.id].reason})`).join("; ") + "." : "Nothing in your notifications needs you right now.") + "\n\nThis is the on-device answer. Claude or Gemini can answer the actual question.";
+}
+
+/* ================= AI: features ================= */
+async function runBrief() {
+  const active = S.items.filter(i => i.state === "ACTIVE"); if (!active.length || S.ai.loading) return;
+  S.ai.loading = true; S.ai.error = null; render();
+  const prompt = `You are the triage engine inside Peek n Act, a phone notification app. It is ${new Date().toLocaleString("en-US", { weekday: "long", hour: "numeric", minute: "2-digit" })}.
+For every notification decide:
+- priority: "now" (needs the user within the hour: a ringing alarm, a meeting about to start, a possible fraud charge, a driver arriving, someone at the door, medication due), "today" (handle today: direct questions, deadlines, payment requests, travel changes), "later" (fine to leave), or "noise" (promotions, newsletters with nothing required, price alerts, news).
+- reason: at most 9 words, specific (name the person, amount, time or deadline).
+- action: the single best action id from that notification's "actions" list, or null when the user must decide themselves (for example a possible fraud charge). When the action takes a value, put it in "value": a short friendly reply in the user's voice, or one of the listed options exactly.
+Watch for traps: a newsletter can hide a deadline (not noise; usually Star it), and a chat that ends "lol ok" can hide an earlier question (Reply to that question).
+Also write "summary": two short plain sentences telling the user what needs them now and what can wait. No lists, no markdown.
+Reply with only JSON: {"summary": "...", "items": [{"id": "d1", "priority": "today", "reason": "...", "action": "STAR", "value": null}]}
+
+Notifications:
+${JSON.stringify(active.map(it => itemForAI(it)))}`;
+  const r = await ai(prompt);
+  const local = localTriage(active);
+  let items = {}, summary = local.summary, engine = "local";
+  if (r.data && Array.isArray(r.data.items)) {
+    engine = r.engine; summary = String(r.data.summary || local.summary);
+    for (const x of r.data.items) {
+      const it = byId(String(x && x.id)); if (!it) continue;
+      const pr = ["now", "today", "later", "noise"].includes(x.priority) ? x.priority : "later";
+      items[it.id] = { priority: pr, reason: String(x.reason || "").slice(0, 90), ...cleanAction(it, x.action, x.value) };
+    }
+    active.forEach(it => { if (!items[it.id]) items[it.id] = local.items[it.id]; });
+  } else items = local.items;
+  Object.assign(S.ai, { loading: false, items, summary, engine, at: fmtClock(new Date()), error: r.data ? null : r.error, answer: null });
+  render();
+}
+async function askAI(q) {
+  S.ai.q = ""; S.ai.answer = "Thinking…"; render();
+  const active = S.items.filter(i => i.state === "ACTIVE");
+  const prompt = `Answer the user's question using only these notifications from their phone. Be brief: at most 4 short sentences, plain text, no markdown. Name people, amounts and times. If nothing matches, say so.\n\nQuestion: ${q}\n\nNotifications:\n${JSON.stringify(active.map(it => itemForAI(it, false)))}`;
+  const r = await ai(prompt, { json: false, onText: t => { S.ai.answer = t; const el = $("#askAnswer"); if (el) el.textContent = t; } });
+  S.ai.answer = r.data ? String(r.data).trim() : localAnswer(q, active) + (r.error ? `\n(${r.error})` : "");
+  render();
+}
+function rerenderPeek() { if (S.sheet) renderSheet(); else if (S.screen === "triage") renderTriageChip(); else render(); }
+async function makeDrafts(id) {
+  const it = byId(id); if (!it) return;
+  S.drafts[id] = { loading: true }; rerenderPeek();
+  const prompt = `Write 3 different short replies (each under 12 words) the user could send in reply to this ${CAT[it.category].app} notification: one that says yes or answers directly, one that offers an alternative, one that asks a quick follow-up. Sound like a friendly student. Reply with only a JSON array of 3 strings.\n\n${JSON.stringify(itemForAI(it, false))}`;
+  const r = await ai(prompt);
+  const list = Array.isArray(r.data) ? r.data.map(String).filter(Boolean).slice(0, 3) : draftsLocal(it);
+  S.drafts[id] = { list: list.length ? list : draftsLocal(it) };
+  rerenderPeek();
+}
+function draftButtons(it) {
+  if (S.trial) return "";
+  const d = S.drafts[it.id];
+  if (d && d.loading) return `<span class="sug ai">${ic("auto_awesome")}Writing…</span>`;
+  if (d && d.list) return "";
+  return `<button class="sug ai" data-act="drafts" data-id="${it.id}">${ic("auto_awesome")}Write with AI</button>`;
+}
+function aiBox(it, ctx) {
+  if (S.trial || ctx.preview || ctx.where === "behind") return "";
+  const ap = it.ap;
+  if (ap && ap.status === "suggest") return `<div class="aibox">${ic("smart_toy")}<div><b style="font-weight:500">Autopilot suggests</b> ${esc(actionPhrase(ap.action, ap.value))}<small>${esc(ap.why || "")}</small><div class="aiacts"><button class="btn filled sm" data-act="ap-approve" data-id="${it.id}">Approve</button><button class="btn text sm" data-act="ap-dismiss" data-id="${it.id}">Ignore</button></div></div></div>`;
+  const ins = S.ai.items[it.id]; if (!ins) return "";
+  return `<div class="aibox">${ic("auto_awesome")}<div><span class="pri ${PRI[ins.priority][1]}">${PRI[ins.priority][0]}</span> ${esc(ins.reason || "")}${ins.action && A[ins.action] ? `<div class="aiacts"><button class="btn aib sm" data-act="ai-do" data-direct="1" data-id="${it.id}">${ic(A[ins.action].icon)}${esc(actionPhrase(ins.action, ins.value))}</button></div>` : ""}</div></div>`;
+}
+function clearNoise() {
+  const list = S.items.filter(i => i.state === "ACTIVE" && S.ai.items[i.id] && S.ai.items[i.id].priority === "noise");
+  if (!list.length) return;
+  const snaps = list.map(clone);
+  list.forEach(it => applyAction(it, it.category === "MAIL" && enabled("MAIL").includes("ARCHIVE") ? "ARCHIVE" : "CLEAR"));
+  const rec = { saved: list.length * 3 - 1, avoided: list.length, n: list.length };
+  S.stats.saved += rec.saved; S.stats.avoided += rec.avoided; S.stats.actions += rec.n;
+  let used = false;
+  showSnack(`Cleared ${list.length} low-priority notification${list.length === 1 ? "" : "s"}`, list.map(whoOf).join(", "), () => {
+    if (used) return; used = true;
+    S.stats.saved -= rec.saved; S.stats.avoided -= rec.avoided; S.stats.actions -= rec.n;
+    snaps.forEach(sn => { const i = S.items.findIndex(x => x.id === sn.id); if (i >= 0) S.items[i] = sn; });
+    hideSnack(); toast("Undone", null); render();
+  });
+  buzz(18); render();
+}
+async function runAutopilot(it) {
+  const rules = AI.rules.filter(ruleActive);
+  if (!AI.autopilot || !rules.length || S.trial) return;
+  it.ap = { status: "thinking" }; render();
+  const prompt = `You run the user's notification autopilot. Today is ${DAY_NAMES[today()]}. Their rules that apply today:\n${rules.map((r, i) => `${i + 1}. ${r.text}`).join("\n")}\n\nA new notification just arrived:\n${JSON.stringify(itemForAI(it))}\n\nIf one rule clearly applies, give that rule's number, the action id from the notification's actions list, and the value the rule implies (for a reply, write the exact short, friendly message in the user's voice). If no rule clearly applies, use null for rule. Reply with only JSON: {"rule": 1, "action": "REPLY", "value": "...", "why": "at most 12 words"}`;
+  const r = await ai(prompt);
+  let res = null, engine = "local";
+  if (r.data && typeof r.data === "object") {
+    engine = r.engine; const n = Number(r.data.rule);
+    if (r.data.rule != null && n >= 1 && n <= rules.length) { const ca = cleanAction(it, r.data.action, r.data.value); if (ca.action) res = { rule: rules[n - 1], ...ca, why: String(r.data.why || "") }; }
+  } else res = localAutopilot(it, rules);
+  const cur = byId(it.id); if (!cur || cur.state !== "ACTIVE") return;
+  if (!res) { cur.ap = null; render(); if (S.sheet && S.sheet.id === cur.id) renderSheet(); return; }
+  const entry = { t: fmtClock(new Date()), item: whoOf(cur), rule: res.rule.text, what: actionPhrase(res.action, res.value), engine, undo: null, done: false };
+  if (res.rule.mode === "auto") { cur.ap = null; entry.done = true; AI.log.unshift(entry); runAction(cur.id, res.action, res.value, { by: "Autopilot", bg: true, log: entry }); }
+  else { cur.ap = { status: "suggest", action: res.action, value: res.value, why: res.why || `Rule: ${res.rule.text}`, entry }; render(); if (S.sheet && S.sheet.id === cur.id) renderSheet(); }
+}
+
+/* ================= Incoming notifications ================= */
+const POOL = [
+  () => N("", "MESSAGES", "Alex Kim", "Alex Kim", "shall we meet today for coffee? like 4?", 0, { thread: [L("Alex", "hey!! long time"), L("Alex", "shall we meet today for coffee? like 4?")] }),
+  () => N("", "CALENDAR", "Jordan Lee", "Invitation: Design critique", "Jordan Lee invited you to Design critique. Bring the latest prototype.", 0, { facts: [["When", "Tue 2:00 – 3:00 PM"], ["Where", "Room 204"], ["Organizer", "Jordan Lee"]] }),
+  () => N("", "MAIL", "TechDeals", "Cyber Monday: 50% off laptops", "Our biggest sale of the year ends tonight. Laptops, tablets and headphones up to 50% off.\n\nUnsubscribe", 0),
+  () => N("", "WORK", "Priya Shah", "#hci-team", "can we meet today at 5 to finalize the slides?", 0, { thread: [L("Priya", "slides are almost done"), L("Priya", "can we meet today at 5 to finalize the slides?")] }),
+  () => N("", "BANK", "Bank", "Your one-time passcode", "Your one-time passcode is 739204. It expires in 10 minutes. Never share it.", 0),
+  () => N("", "DELIVERY", "Parcel", "Your package is 2 stops away", "Driver Jamie is 2 stops away with your order from Campus Bookstore.", 0, { facts: [["ETA", "In about 15 min"]] }),
+  () => N("", "MAIL", "Prof. Martinez", "Office hours moved", "Office hours move to Thursday 2 pm this week. Please confirm if you're coming so I can plan.", 0),
+  () => N("", "PAY", "Sam Rivera", "Sam requested $12.00", "☕ Coffee from Tuesday", 0),
+  () => N("", "MESSAGES", "Dad", "Dad", "nothing urgent", 0, { thread: [L("Dad", "call me when you're free"), L("Dad", "nothing urgent")] }),
+];
+let poolIdx = 0, seq = 0;
+function deliver(item) {
+  item.id = "n" + (++seq); item.minutesAgo = 0;
+  S.items.unshift(item);
+  if (S.ai.summary) S.ai.items[item.id] = localInsight(item);
+  buzz(30); showHeads(item); render();
+  runAutopilot(item);
+}
+function deliverNext() { deliver(POOL[poolIdx++ % POOL.length]()); }
+function showHeads(it) {
+  const Lr = $("#headsLayer"), c = CAT[it.category];
+  Lr.innerHTML = `<div class="heads" data-act="heads" data-id="${it.id}" role="status"><div class="nicon" style="--c:${c.color}">${ic(c.icon)}</div><div style="min-width:0"><div class="nmeta">${esc(c.app)} · now</div><div class="ntitle">${esc(it.title)}</div><div class="ntext" style="-webkit-line-clamp:1">${esc(previewText(it))}</div></div></div>`;
+  clearTimeout(showHeads.t); showHeads.t = setTimeout(() => { Lr.innerHTML = ""; }, 3800);
+}
+function readCompose() {
+  const k = S.compose; if (!k) return;
+  const g = id => { const el = document.getElementById(id); return el ? el.value : null; };
+  k.sender = g("cSender") ?? k.sender; k.title = g("cTitle") ?? k.title; k.msg = g("cMsg") ?? k.msg;
+}
+function renderCompose(keep) {
+  const Lr = $("#sheetLayer"), k = S.compose;
+  const isChat = k.cat === "MESSAGES";
+  Lr.innerHTML = `<div class="scrim" data-act="compose-close"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Send a test notification"><div class="grab"></div><div class="scroll">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><b style="font-size:19px;font-weight:500;flex:1">Send a test notification</b><button class="btn text sm" data-act="compose-random">${ic("shuffle")}Fill an example</button></div>
+    <p class="tiny" style="margin:0 0 12px">Write any notification and watch the AI Brief and Autopilot handle it. Try a chat that says “shall we meet today?”</p>
+    <div class="chips" style="margin:0 0 6px">${CATS.map(c => `<button class="chip ${k.cat === c ? "on" : ""}" data-act="compose-cat" data-c="${c}">${ic(CAT[c].icon)}<span class="tx">${esc(CAT[c].app)}</span></button>`).join("")}</div>
+    <label class="fl" for="cSender">From</label><input class="field" id="cSender" autocomplete="off" value="${esc(k.sender)}" placeholder="Alex Kim">
+    ${isChat ? "" : `<label class="fl" for="cTitle">${k.cat === "WORK" ? "Channel" : "Title"}</label><input class="field" id="cTitle" autocomplete="off" value="${esc(k.title)}" placeholder="${k.cat === "WORK" ? "#general" : "Leave empty to use the first sentence"}">`}
+    <label class="fl" for="cMsg">Message</label><textarea class="field" id="cMsg" rows="3" placeholder="shall we meet today?">${esc(k.msg)}</textarea>
+    <button class="btn filled" style="width:100%;margin-top:14px" data-act="compose-send">${ic("send")}Send to this phone</button>
+  </div></div>`;
+  if (keep) { Lr.querySelector(".sheet").style.animation = "none"; Lr.querySelector(".scrim").style.animation = "none"; }
+}
+function sendCompose() {
+  readCompose(); const k = S.compose; const msg = (k.msg || "").trim();
+  if (!msg) { $("#cMsg").focus(); return; }
+  const sender = (k.sender || "").trim() || CAT[k.cat].app;
+  let it;
+  if (k.cat === "MESSAGES" || k.cat === "WORK") it = N("", k.cat, sender, k.cat === "WORK" ? ((k.title || "").trim() || "#general") : sender, msg, 0, { thread: [L(sender.split(" ")[0], msg)] });
+  else it = N("", k.cat, sender, (k.title || "").trim() || msg.split(/[.?!\n]/)[0].slice(0, 70) || msg.slice(0, 70), msg, 0);
+  S.compose = null; $("#sheetLayer").innerHTML = "";
+  if (S.screen !== "shade") { S.screen = "shade"; S.stack = []; S.app = null; S.triage = null; }
+  deliver(it);
+}
+
+/* ================= AI screen ================= */
+async function gemTest() {
+  AI.cfg.key = $("#gemKey").value.trim(); AI.cfg.model = $("#gemModel").value.trim() || "gemini-3.5-flash-lite"; saveAI();
+  if (!AI.cfg.key) { S.gemMsg = "Paste a key first."; return render(); }
+  S.gemMsg = "Testing…"; render();
+  try { const t = await callGemini("Reply with exactly: OK", false); S.gemMsg = `Gemini answered “${t.trim().slice(0, 40)}”. You're set.`; }
+  catch (e) { S.gemMsg = explain(e, "gemini"); }
+  render();
+}
+function renderAIScreen() {
+  const c = AI.cfg, eng = preferredEngine();
+  const opt = (v, t, d) => `<button class="radio ${c.engine === v ? "on" : ""}" data-act="eng" data-v="${v}" role="radio" aria-checked="${c.engine === v}"><span class="rb"></span><span><b>${t}</b><small>${d}</small></span></button>`;
+  const claudeState = AI.sample ? "Ready on this page. Uses your Claude plan and asks once." : AI.sampleTried ? "Only when the page is opened on claude.ai." : "Checking…";
+  const rules = AI.rules.map((r, i) => `<div class="rule ${r.on ? "" : "off"}"><div class="rtext">${esc(r.text)}</div>
+    <div class="days" role="group" aria-label="Days this rule runs"><button class="${!r.days || !r.days.length ? "on" : ""}" data-act="rule-day" data-i="${i}" data-d="-1">Every day</button>${DAYS.map((dn, d) => `<button class="${r.days && r.days.includes(d) ? "on" : ""}" data-act="rule-day" data-i="${i}" data-d="${d}" aria-pressed="${!!(r.days && r.days.includes(d))}">${dn[0]}<span class="sr">${dn}</span></button>`).join("")}</div>
+    <div class="rrow"><div class="seg mini"><button class="${r.mode === "ask" ? "on" : ""}" data-act="rule-mode" data-i="${i}" data-v="ask">Ask first</button><button class="${r.mode === "auto" ? "on" : ""}" data-act="rule-mode" data-i="${i}" data-v="auto">Automatic</button></div>
+    <span style="flex:1"></span><button class="icon-btn sm" data-act="rule-del" data-i="${i}" aria-label="Delete rule">${ic("delete", "o")}</button><button class="switch ${r.on ? "on" : ""}" data-act="rule-toggle" data-i="${i}" role="switch" aria-checked="${r.on}" aria-label="Rule on"></button></div></div>`).join("");
+  const log = AI.log.length ? AI.log.map((e, i) => `<div class="logrow">${ic("smart_toy")}<div><b>${esc(e.what)}</b><small>${esc(e.item)} · ${esc(e.t)} · ${esc(engineLabel(e.engine))}</small><small>Rule: ${esc(e.rule)}</small></div>${e.undo && !e.undone ? `<button class="btn text sm" data-act="log-undo" data-i="${i}">Undo</button>` : e.undone ? `<span class="tiny">Undone</span>` : "<span></span>"}</div>`).join("")
+    : `<p class="tiny" style="margin:0">Nothing yet. Tap “Simulate incoming”, or send your own from the bell-plus button on the main screen.</p>`;
+  return `<div class="tbar"><button class="icon-btn" data-act="back" aria-label="Back">${ic("arrow_back")}</button><h3>AI &amp; Autopilot</h3></div>
+  <div class="scroll"><div class="pad">
+    <div class="panel"><div class="row" style="padding:0"><div><b style="font-weight:500">Autopilot</b><small>Checks every new notification against your rules. Ask first shows a suggestion to approve; Automatic acts and logs it with Undo.</small></div><button class="switch ${AI.autopilot ? "on" : ""}" data-act="ap-master" role="switch" aria-checked="${AI.autopilot}" aria-label="Autopilot"></button></div></div>
+    <div class="lbl-sec"><span>Your rules</span><span class="tiny" style="text-transform:none;letter-spacing:0">Today is ${DAY_NAMES[today()]}${AI.simDay != null ? " (pretend)" : ""}</span></div>
+    <div class="panel"><h5>Pretend today is</h5><p class="sub">Try day-based rules without waiting for that day.</p><div class="days wide"><button class="${AI.simDay == null ? "on" : ""}" data-act="sim-day" data-d="-1">Real day</button>${DAYS.map((dn, d) => `<button class="${AI.simDay === d ? "on" : ""}" data-act="sim-day" data-d="${d}">${dn}</button>`).join("")}</div></div>
+    ${rules}
+    <div class="panel"><h5>Add a rule</h5><p class="sub">Plain English. ${eng === "local" ? "The on-device engine understands meeting requests, promotions, codes and deliveries. Other rules need Claude or Gemini." : "The AI reads each new notification against it."}</p>
+      <textarea class="field" id="newRule" rows="2" placeholder="On Fridays after 5 PM, snooze work chat until Monday 9 AM"></textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn filled sm" data-act="rule-add">${ic("add")}Add rule</button></div></div>
+    <div class="lbl-sec"><span>Activity</span><button class="btn text sm" data-act="deliver">${ic("notification_add")}Simulate incoming</button></div>
+    <div class="panel">${log}</div>
+    <div class="lbl-sec">AI engine</div>
+    <div class="panel"><p class="sub" style="margin-top:0">Now using: <b style="font-weight:500;color:var(--on)">${esc(engineLabel(eng))}</b></p>
+      <div role="radiogroup">${opt("auto", "Automatic", "Gemini if you add a key, else Claude, else on-device")}${opt("claude", "Claude", claudeState)}${opt("gemini", "Gemini", c.key ? `Key saved · ${esc(c.model)}` : "Free API key from Google AI Studio")}${opt("local", "On-device rules", "No AI calls. Works offline, less smart.")}</div>
+      <label class="fl" for="gemKey">Gemini API key</label><input class="field" id="gemKey" type="password" autocomplete="off" value="${esc(c.key)}" placeholder="Paste your key from aistudio.google.com">
+      <label class="fl" for="gemModel">Gemini model</label><input class="field" id="gemModel" autocomplete="off" value="${esc(c.model)}">
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn text sm" data-act="gem-test">Test</button><button class="btn filled sm" data-act="gem-save">Save</button></div>
+      ${S.gemMsg ? `<p class="tiny">${esc(S.gemMsg)}</p>` : ""}
+      <p class="tiny">Your key stays in this browser. Inside claude.ai the page can't reach outside servers, so Gemini works when you open the HTML file directly or host it.</p></div>
+  </div></div>`;
+}
+
+/* ================= Main render ================= */
+function render(resetScroll) {
+  const sc = $(".scroll", view); const keep = !resetScroll && sc ? sc.scrollTop : 0;
+  let html;
+  switch (S.screen) {
+    case "app": html = renderApp(); break;
+    case "triage": html = renderTriage(); break;
+    case "customize": html = renderCustomize(); break;
+    case "about": html = renderAbout(); break;
+    case "study": html = renderStudy(); break;
+    case "ai": html = renderAIScreen(); break;
+    default: html = renderShade();
+  }
+  view.innerHTML = html;
+  const sc2 = $(".scroll", view); if (sc2 && keep) sc2.scrollTop = keep;
+  if (S.trial) { const el = $("#trialClock"); if (el) el.textContent = fmtTime((Date.now() - S.trial.start) / 1000); }
+  if (S.screen === "triage" && S.triage?.pending) focusInput("deck");
+  const askEl = $("#askInput"); if (askEl && S.ai.q) askEl.value = S.ai.q;
+  const sl = $("#undoSlider"); if (sl) sl.addEventListener("input", () => { settings.undoSec = +sl.value; saveSettings(); sl.previousElementSibling.textContent = `Undo window: ${sl.value} seconds`; });
+}
+
+/* ================= Click delegation ================= */
+screenEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+  const d = b.dataset, it = d.id ? byId(d.id) : null;
+  switch (d.act) {
+    case "nav": go(d.to); break;
+    case "back": back(); break;
+    case "hint-off": S.hintOff = true; store.set("hintOff", true); render(); break;
+    case "peek": { const c = cond(); if (c === "B") openSheet(d.id, { preview: true }); else openSheet(d.id); break; }
+    case "open": openApp(d.id); break;
+    case "close-sheet": closeSheet(); break;
+    case "action":
+      if (S.sheet && S.sheet.id === d.id && A[d.action].input && S.sheet.pending === d.action) { S.sheet.pending = null; renderSheet(); break; }
+      if (S.screen === "triage" && A[d.action].input && S.triage.pending === d.action) { S.triage.pending = null; render(); break; }
+      runAction(d.id, d.action); break;
+    case "send": runAction(d.id, d.action, d.val); break;
+    case "chip":
+      if (S.screen === "triage") { S.triage.chip = S.triage.chip === +d.i ? null : +d.i; renderTriageChip(); }
+      else if (S.sheet) { S.sheet.chip = S.sheet.chip === +d.i ? null : +d.i; S.sheet.pending = null; renderSheet(); }
+      break;
+    case "chipopt": runChip(d.id, +d.i, d.k); if (S.triage) S.triage.chip = null; break;
+    case "undo": if (snack && snack.undo) snack.undo(); break;
+    case "triage": startTriage(); break;
+    case "triage-close": if (S.trial) { finishTrial(); break; } S.triage = null; S.screen = "shade"; S.stack = []; render(true); break;
+    case "triage-undo": triageUndo(); break;
+    case "skip": skip(); break;
+    case "close-radial": if (e.target === b) closeRadial(); break;
+    case "radial-pick": pickRadial(+d.i); break;
+    case "set": settings[d.k] = d.v; saveSettings(); render(); break;
+    case "toggle": settings[d.k] = !settings[d.k]; saveSettings(); render(); break;
+    case "expand": S.expand = S.expand === d.c ? null : d.c; render(); break;
+    case "move": { const l = settings.actions[d.c], i = +d.i, j = i + +d.d; [l[i], l[j]] = [l[j], l[i]]; saveSettings(); render(); break; }
+    case "act-toggle": { const a = settings.actions[d.c][+d.i]; a.on = !a.on; saveSettings(); render(); break; }
+    case "reset-actions": settings.actions = defaultSettings().actions; saveSettings(); render(); toast("Actions reset to defaults"); break;
+    case "pstep": S.participant = Math.max(1, (S.participant || 1) + +d.d); render(); break;
+    case "session-start": { const p = S.participant || 1; S.study = { participant: p, order: latin(p), finished: [] }; render(); break; }
+    case "session-end": S.participant = (S.study.participant || 1) + (S.study.finished.length === 4 ? 1 : 0); S.study = null; render(); break;
+    case "brief": showBrief(); break;
+    case "dialog-close": $("#dialogLayer").innerHTML = ""; break;
+    case "trial-start": startTrial(+d.pos); break;
+    case "trial-done": finishTrial(); break;
+    case "confidence": S.pendingConfidence.confidence = +d.v; store.set("results", results); S.pendingConfidence = null; render(); break;
+    case "pref": prefs[S.study.participant] = d.v; store.set("prefs", prefs); render(); break;
+    case "csv": { const csv = [CSV_COLS.join(","), ...results.map(r => CSV_COLS.map(k => r[k] ?? "").join(","))].join("\n");
+      try { navigator.clipboard.writeText(csv).then(() => toast("CSV copied", `${results.length} trials`), () => toast("Copy blocked by the browser", "Select the table instead")); } catch { toast("Copy blocked by the browser"); } break; }
+    case "ai-do": { const ins = S.ai.items[d.id]; if (!ins || !ins.action) break; const sp = A[ins.action];
+      if (sp.input && sp.input.kind === "text" && !d.direct) { openSheet(d.id, { pending: ins.action, prefill: ins.value }); break; }
+      runAction(d.id, ins.action, ins.value ?? undefined); break; }
+    case "ap-approve": { const it2 = byId(d.id), ap = it2 && it2.ap; if (!ap || ap.status !== "suggest") break; const entry = ap.entry; it2.ap = null; entry.done = true; AI.log.unshift(entry); runAction(d.id, ap.action, ap.value, { by: "Autopilot", bg: true, log: entry, approved: true }); break; }
+    case "ap-dismiss": { const it2 = byId(d.id); if (it2) it2.ap = null; render(); if (S.sheet) renderSheet(); break; }
+    case "brief-run": runBrief(); break;
+    case "sort": S.ai.sort = !S.ai.sort; render(true); break;
+    case "clear-noise": clearNoise(); break;
+    case "compose": closeSheet(true); S.compose = { cat: "MESSAGES", sender: "", title: "", msg: "" }; renderCompose(); break;
+    case "compose-close": S.compose = null; $("#sheetLayer").innerHTML = ""; break;
+    case "compose-cat": readCompose(); S.compose.cat = d.c; renderCompose(true); break;
+    case "compose-random": { const p = POOL[Math.floor(Math.random() * POOL.length)](); S.compose = { cat: p.category, sender: p.sender, title: p.category === "MESSAGES" ? "" : p.title, msg: p.thread.length ? p.thread[p.thread.length - 1].text : p.body }; renderCompose(true); break; }
+    case "compose-send": sendCompose(); break;
+    case "heads": $("#headsLayer").innerHTML = ""; if (byId(d.id) && byId(d.id).state === "ACTIVE") openSheet(d.id); break;
+    case "drafts": makeDrafts(d.id); break;
+    case "deliver": deliverNext(); break;
+    case "eng": AI.cfg.engine = d.v; saveAI(); render(); break;
+    case "gem-save": AI.cfg.key = $("#gemKey").value.trim(); AI.cfg.model = $("#gemModel").value.trim() || "gemini-3.5-flash-lite"; saveAI(); S.gemMsg = AI.cfg.key ? "Saved." : "Key removed."; render(); break;
+    case "gem-test": gemTest(); break;
+    case "ap-master": AI.autopilot = !AI.autopilot; saveAI(); render(); break;
+    case "rule-toggle": AI.rules[+d.i].on = !AI.rules[+d.i].on; saveAI(); render(); break;
+    case "rule-mode": AI.rules[+d.i].mode = d.v; saveAI(); render(); break;
+    case "rule-day": { const r = AI.rules[+d.i], dd = +d.d; if (dd < 0) r.days = null; else { const set = new Set(r.days || []); set.has(dd) ? set.delete(dd) : set.add(dd); r.days = set.size ? [...set].sort() : null; } saveAI(); render(); break; }
+    case "sim-day": AI.simDay = +d.d < 0 ? null : +d.d; render(); break;
+    case "rule-del": AI.rules.splice(+d.i, 1); saveAI(); render(); break;
+    case "rule-add": { const v = $("#newRule").value.trim(); if (!v) { $("#newRule").focus(); break; } AI.rules.push({ text: v, on: true, mode: "ask" }); saveAI(); render(); toast("Rule added", "Autopilot will ask before acting"); break; }
+    case "log-undo": { const en = AI.log[+d.i]; if (en && en.undo) { en.undo(); en.undone = true; render(); } break; }
+    case "clear": S.confirmClear = true; render(); break;
+    case "clear-cancel": S.confirmClear = false; render(); break;
+    case "clear-yes": results = []; prefs = {}; store.set("results", results); store.set("prefs", prefs); S.confirmClear = false; render(); break;
+  }
+});
+function renderTriageChip() {
+  const it = curTriage(); const card = $("#dcard .scroll"); if (!card || !it) return;
+  const k = card.scrollTop;
+  card.innerHTML = peekPanel(it, { where: "deck", pending: S.triage.pending, chip: S.triage.chip });
+  card.scrollTop = k;
+}
+screenEl.addEventListener("submit", e => {
+  const af = e.target.closest('form[data-form="ask"]');
+  if (af) { e.preventDefault(); const q = $("#askInput").value.trim(); if (q) askAI(q); else $("#askInput").focus(); return; }
+  const f = e.target.closest("form.reply"); if (!f) return;
+  e.preventDefault();
+  const v = f.querySelector("input").value.trim(); if (!v) { f.querySelector("input").focus(); return; }
+  runAction(f.dataset.id, f.dataset.action, v);
+});
+screenEl.addEventListener("input", e => { if (e.target.id === "askInput") S.ai.q = e.target.value; });
+document.addEventListener("keydown", e => {
+  const inField = e.target.matches("input, textarea");
+  if (e.key === "Escape") {
+    if ($("#dialogLayer").innerHTML) { $("#dialogLayer").innerHTML = ""; return; }
+    if (S.radial) return closeRadial();
+    if (S.compose) { S.compose = null; $("#sheetLayer").innerHTML = ""; return; }
+    if (S.sheet) return closeSheet();
+    if (S.screen === "triage" && !S.trial) { S.triage = null; S.screen = "shade"; S.stack = []; return render(true); }
+    if (S.screen !== "shade" && S.screen !== "triage" && !S.pendingConfidence) return back();
+    return;
+  }
+  if (inField) return;
+  const n = e.target.closest && e.target.closest(".notif");
+  if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onTap(n.dataset.id); return; }
+  if (n && (e.key === "p" || e.key === "P" || e.key === "ContextMenu" || (e.shiftKey && e.key === "F10"))) { e.preventDefault(); const r = n.getBoundingClientRect(); onLongPress(n.dataset.id, 200, 300); return; }
+  if (S.screen === "triage" && !S.sheet && curTriage()) {
+    if (e.key === "ArrowRight") { const it = curTriage(); runAction(it.id, enabled(it.category)[0]); }
+    if (e.key === "ArrowLeft") skip();
+  }
+});
+
+/* ================= Presenter rail ================= */
+function resetDemo() { if (S.trial) { clearInterval(clockTimer); S.trial = null; } S.items = demoItems(); S.ai = freshAI(); S.drafts = {}; S.compose = null; S.stats = { saved: 0, avoided: 0, actions: 0 }; $("#headsLayer").innerHTML = ""; S.triage = null; S.app = null; S.stack = []; S.screen = "shade"; S.study = null; S.pendingConfidence = null; closeSheet(true); closeRadial(); hideSnack(); $("#dialogLayer").innerHTML = ""; render(true); }
+function demoItem(id, cat) { let it = byId(id); if (!it || it.state !== "ACTIVE") { resetDemo(); it = byId(id); } return it; }
+document.getElementById("steps").addEventListener("click", e => {
+  const b = e.target.closest("[data-demo]"); if (!b) return;
+  if (S.trial) { toast("Finish or end the study task first"); return; }
+  closeSheet(true); closeRadial(); $("#dialogLayer").innerHTML = "";
+  if (S.screen !== "shade") { S.app = null; S.triage = null; S.screen = "shade"; S.stack = []; render(true); }
+  const k = b.dataset.demo;
+  if (k === "tap") { const it = demoItem("d1"); flash(it.id, () => openApp(it.id)); }
+  if (k === "peek") { const it = demoItem("d1"); flash(it.id, () => openSheet(it.id)); }
+  if (k === "chip") { const it = demoItem("d1"); openSheet(it.id, { chip: 0 }); }
+  if (k === "chat") { const it = demoItem("d2"); flash(it.id, () => openSheet(it.id)); }
+  if (k === "triage") { if (!S.items.some(i => i.state === "ACTIVE")) resetDemo(); startTriage(); }
+  if (k === "radial") { const it = demoItem("d1"); const el = $(`.notif[data-id="${it.id}"]`); const y = el ? el.offsetTop + el.offsetHeight / 2 + el.closest(".scroll").offsetTop - el.closest(".scroll").scrollTop + view.offsetTop : 320; openRadial(it.id, screenEl.offsetWidth / 2, y); }
+  if (k === "brief") { if (!S.items.some(i => i.state === "ACTIVE")) resetDemo(); $("#shadeScroll") && ($("#shadeScroll").scrollTop = 0); runBrief(); }
+  if (k === "autopilot") { AI.autopilot = true; if (AI.rules[0]) AI.rules[0].on = true; saveAI(); deliver(POOL[0]()); }
+  if (k === "schedule") { AI.autopilot = true; AI.simDay = 2; const r = AI.rules.find(x => /tuesday/i.test(x.text)); if (r) r.on = true; else AI.rules.push({ ...DEFAULT_RULES[4] }); saveAI(); deliver(POOL[1]()); toast("Pretending it's Tuesday", "Change it on the AI & Autopilot screen"); }
+  if (k === "customize") go("customize");
+  if (k === "study") go("study");
+  if (window.innerWidth <= 1180) document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+function flash(id, then) { const el = $(`.notif[data-id="${id}"]`); if (el) { el.scrollIntoView({ block: "nearest" }); el.classList.add("pressing"); setTimeout(() => { el.classList.remove("pressing"); then(); }, 260); } else then(); }
+$("#resetBtn").addEventListener("click", () => { resetDemo(); toast("Demo reset"); });
+const themeBtn = $("#themeBtn");
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+function syncThemeBtn() { const d = isDark(); themeBtn.innerHTML = `${ic(d ? "light_mode" : "dark_mode")}<span>${d ? "Light mode" : "Dark mode"}</span>`; }
+themeBtn.addEventListener("click", () => { document.documentElement.dataset.theme = isDark() ? "light" : "dark"; syncThemeBtn(); });
+new MutationObserver(syncThemeBtn).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+syncThemeBtn();
+
+/* ================= Fit device + clock ================= */
+function fit() {
+  const dev = $("#device"), stage = $("#stage");
+  if (window.innerWidth <= 520) { dev.style.transform = ""; stage.style.height = ""; stage.style.width = ""; return; }
+  const k = Math.min(1, (window.innerHeight - 40) / 868);
+  dev.style.transform = k < 1 ? `scale(${k})` : "";
+  stage.style.height = 868 * k + "px"; stage.style.width = 414 * k + "px";
+}
+window.addEventListener("resize", fit); fit();
+function tick() { const d = new Date(); $("#clock").textContent = `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")}`; }
+tick(); setInterval(tick, 15000);
+
+render(true);
+})();
+</script>

@@ -1,0 +1,95 @@
+1
+00:00:01,016 --> 00:00:07,367
+Peek n Act: act on notifications without opening the app
+
+2
+00:00:07,367 --> 00:00:11,969
+A notification shade with 21 real-looking notifications from 17 kinds of app
+
+3
+00:00:11,969 --> 00:00:19,509
+Tap works exactly as on any phone: it opens the app
+
+4
+00:00:19,509 --> 00:00:26,963
+Long-press (or the ⋯ button) opens the Peek card: the whole email, not a 2-line preview
+
+5
+00:00:26,963 --> 00:00:32,278
+Six actions chosen by the user for Mail, instead of the developer’s three buttons
+
+6
+00:00:32,278 --> 00:00:38,117
+Smart chips: “Friday 3 pm” becomes a calendar event and a reply in one tap
+
+7
+00:00:38,117 --> 00:00:42,060
+Every action can be undone for a few seconds
+
+8
+00:00:42,060 --> 00:00:49,912
+The preview says “lol ok”, but the Peek card shows Sam actually asked two questions
+
+9
+00:00:49,912 --> 00:01:00,125
+Reply right from the card, without opening Messages
+
+10
+00:01:00,125 --> 00:01:07,850
+AI Brief: one summary of everything, ranked Now, Today, Later and Noise
+
+11
+00:01:07,850 --> 00:01:13,374
+Each notification gets a reason and one suggested action
+
+12
+00:01:13,374 --> 00:01:20,850
+Ask questions about your notifications in plain English
+
+13
+00:01:20,850 --> 00:01:25,550
+Clear the noise in one tap, with Undo
+
+14
+00:01:25,550 --> 00:01:31,225
+Autopilot: plain-English rules, e.g. “When someone asks to meet today, suggest tomorrow”
+
+15
+00:01:31,225 --> 00:01:35,656
+The rule drafts the reply. Set to “Ask first”, so you approve it with one tap
+
+16
+00:01:35,656 --> 00:01:46,279
+Day-based rules: it is Tuesday, your no-meeting day, so an invite gets moved to Wednesday
+
+17
+00:01:46,279 --> 00:01:51,321
+Peek all opens the Triage Deck: every notification as a card, in one pass
+
+18
+00:01:51,321 --> 00:01:55,887
+Swipe right runs your top action for that app
+
+19
+00:01:55,887 --> 00:02:04,035
+Swipe left skips; tap any other action on the card
+
+20
+00:02:04,035 --> 00:02:10,305
+Undo works here too
+
+21
+00:02:10,305 --> 00:02:20,531
+Customize: you choose what tap and long-press do, and each app’s actions and their order
+
+22
+00:02:20,531 --> 00:02:33,540
+Expert option: long-press opens a radial menu. Hold, drag toward an action, release
+
+23
+00:02:33,540 --> 00:02:40,529
+Study mode runs the evaluation: 4 conditions in Latin-square order, every measure logged
+
+24
+00:02:40,529 --> 00:02:45,790
+A tap-to-open · B long-press preview · C Peek-and-act · D Triage Deck, with CSV export
